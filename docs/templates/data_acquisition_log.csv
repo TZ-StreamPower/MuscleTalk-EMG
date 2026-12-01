@@ -1,0 +1,1 @@
+recording_id,session_id,participant_id,date,protocol_id,protocol_version,condition,gesture_label,repetition,sample_rate_hz,adc_resolution_bits,sensor_gain_setting,firmware_version,software_version,file_path_local,duration_s,quality_flag,operator,notes

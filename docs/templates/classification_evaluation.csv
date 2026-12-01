@@ -1,0 +1,1 @@
+eval_id,date,dataset_id,participant_scope,method,method_version,parameters,features,validation_scheme,n_trials,true_state,predicted_state,tp,fp,tn,fn,accuracy,false_activation_per_min_idle,reject_rate,median_latency_ms,notes

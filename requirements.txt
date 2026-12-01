@@ -1,0 +1,11 @@
+# Core analysis stack (all already present in the local Python 3.14 environment).
+# Nothing here needs installing for v0.0.1. Versions are those found on 2026-12-01.
+numpy>=2.5
+scipy>=1.18
+pandas>=3.1
+matplotlib>=3.11
+scikit-learn>=1.9   # SVM only if justified by pilot results (see RESEARCH_SCOPE.md)
+jupyter_core>=5.9
+# Not yet installed; add when needed:
+# pyserial   # serial acquisition from ESP32 (firmware phase)
+# pytest     # tests

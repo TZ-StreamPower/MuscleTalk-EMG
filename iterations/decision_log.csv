@@ -1,0 +1,2 @@
+decision_id,date,decision,context,alternatives_considered,evidence,scope_impact,decided_by,status
+D001,2026-12-01,Initialise research workspace v0.0.1,Project start,n/a,n/a,None,Project owner,Pending owner approval to push
