@@ -1,2 +1,3 @@
 decision_id,date,decision,context,alternatives_considered,evidence,scope_impact,decided_by,status
 D001,2026-12-01,Initialise research workspace v0.0.1,Project start,n/a,n/a,None,Project owner,Pending owner approval to push
+D002,2026-12-03,Adopt research reference v0.2.0 as current authority,Owner-requested documentation integration,docs/research/v0.2.0/README.md and linked protocol and roadmap,Retain v0.0.1 and prior research versions; update project-facing documentation only; no implementation or experimental claims,Documentation and research framing only,Project owner instruction,Accepted
