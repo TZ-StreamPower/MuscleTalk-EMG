@@ -1,5 +1,11 @@
 # Changelog
 
+
+## [Unreleased] — MuscleTalk-EMG initialisation
+### Added
+- Initialised from the research repository with history; README/AGENTS updated for EMG development and AAC integration.
+- Skeleton acquisition, processing, classification and AAC gateway modules, synthetic tests, and legacy acquisition scripts under `software/acquisition/reference/`.
+
 ## [v0.2.0] — Current pre-pilot research reference (2 December 2026)
 ### Changed
 - Adopted `docs/research/v0.2.0/` as the current authoritative pre-pilot research reference while retaining previous versions.

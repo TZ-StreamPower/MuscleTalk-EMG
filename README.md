@@ -1,4 +1,8 @@
-# EMG-MCI-AAC — UCL RMMS Individual Project
+# MuscleTalk-EMG
+
+**MuscleTalk-EMG** is the active EMG development repository for single-channel sEMG acquisition, processing and binary classification, with a gateway to [MuscleTalk-AAC](https://github.com/TZ-StreamPower/MuscleTalk-AAC). It was initialised from the research repository [EMG-MCI-AAC-RMMS-Individual-Project](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project) with full Git history; the research documents, templates and data governance are retained unchanged.
+
+**Development status:** initial framework only (interfaces and placeholders in `software/`). No algorithms are validated; BLE, gesture separability and AAC integration remain untested.
 
 This project investigates how reliably a single-channel surface electromyography (sEMG)-based muscle-computer interface can translate voluntary muscle activity into binary commands for augmentative and alternative communication (AAC), in the context of post-stroke aphasia with upper-limb motor impairment.
 
@@ -32,7 +36,7 @@ The proposed protocol is about 10 pilot trials per state, followed—if justifie
 | `literature/` | Reading notes and review table (PDFs are git-ignored) |
 | `hardware/` | Inventory, datasheets, wiring, photos |
 | `firmware/` | ESP32 firmware (not started; do not implement until the owner opens that phase) |
-| `software/` | Acquisition, processing, AAC bridge |
+| `software/` | `acquisition/` (+ `reference/` legacy BLE scripts), `processing/`, `classification/`, `aac_gateway/` (skeleton), `aac_bridge/` (reserved) |
 | `notebooks/` | Exploratory analysis |
 | `experiments/` | Protocols; `pilot/` holds local-only records |
 | `data/` | `raw/`, `processed/`, `metadata/` — **never tracked** |
