@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v3，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v4，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -97,7 +97,7 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 |---|---|---|---|
 |S0 合成一致性|无|MT-001 扩展为轨迹集 MT-001…MT-008（见 5.1），分别送入 Python 门控、Web 引擎、CoreS3（串口注入）|H6 一致率；H4 合成部分|
 |S1 台架链路|无（不戴电极）|Shield 发合成包络或静置；测丢包、间隔、心跳、断连检测、重连恢复；V2 测串口往返|G2 决策；链路指标|
-|S2 Pilot|自测|电极位置探索（单独记录）；每状态约 10 次（静息、低用力尝试张手/握拳）；测反应时 → 定 T_scan；选 k、T_on、T_rest；决策门 G1（两动作可分？否则单激活扫描）|冻结参数表|
+|S2 Pilot|自测|电极位置探索（单独记录）；每状态约 10 次（静息、低用力尝试张手/握拳）；测反应时 → 定 T_scan；选 k、T_on、T_rest；决策门 G1（两动作可分？否则单激活扫描。**不采用同一动作的幅度分级**，该方式已有专利 C9，且增加用力负担）|冻结参数表|
 |S3 正式|自测，3 次会话|每次会话：校准（静息 5 × 3 s、激活 5 × 3 s）→ DIRECT 块与 CONFIRM 块（ABBA 跨会话平衡）|H1–H5 数据|
 |S4 故障注入（嵌入在 S3）|自测|每块一次随机时刻断开 Shield 电源；一次“持续保持 5 s”；一次“快速双激活”|H4 自测部分|
 
@@ -247,3 +247,32 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 **4.3 RQ2: communication integrity on the embedded terminal (≈170 words).** The CoreS3 runs a fixed bilingual Yes / No / Pause page with single-switch automatic scanning; the scan period is derived from pilot response times [M2]. Each session contains two counterbalanced blocks: DIRECT (selection speaks immediately) and CONFIRM (selection opens Speak / Cancel with focus defaulting to Cancel). Each block has 20 randomised prompts, and CONFIRM adds four change-of-mind prompts. One link loss is injected per block. H3 tests whether CONFIRM reaches [90%] task success, counting time-outs and errors in the denominator. H4 states that no unconfirmed, post-cancel, stale or duplicate utterance occurs. H5 estimates what confirmation costs: time and activations per correct answer against unintended utterances prevented. Utterance requests and actual playback are logged separately.
 
 **4.4 End-to-end verification (≈60 words).** Before human testing, eight SYNTHETIC traces with injected faults (holds, jitter, duplicate or missing confidence, low-quality rest, link loss) are replayed through the Python reference, the web engine and the CoreS3 firmware. H6 requires identical event-level decisions; any mismatch is reported by the first layer at which the implementations diverge.
+
+---
+
+## 附录 B · 图 3 联动机制（Mermaid 源，供论文重绘）
+
+```mermaid
+flowchart LR
+  subgraph Body["Body-side node (MyoWare 2.0 + Wireless Shield, battery)"]
+    L0[L0 Envelope samples\nseq, t_dev, value] --> L1V3[L1-L3 on Shield\n(V3 target)]
+  end
+  subgraph Host["Laptop (V2 fallback)"]
+    L1V2[L1 window feature\nL2 TRUE/IDLE/REJECT\nL3 SWITCH / verified REST / none]
+  end
+  subgraph Term["CoreS3 terminal (AAC)"]
+    L5[L5 Arbiter\nseq, confidence, rest re-arm,\nrefractory -> SELECT/IDLE/reason]
+    L6[L6 Scan + preview\nYes / No / Pause]
+    C{Policy}
+    L7[L7 Speech request\n-> playback]
+  end
+  L0 -- "BLE envelope" --> L1V2
+  L1V2 -- "USB serial CSV events" --> L5
+  L1V3 -- "BLE gesture + heartbeat" --> L5
+  L5 --> L6 --> C
+  C -- DIRECT --> L7
+  C -- "CONFIRM: Speak/Cancel\n(default Cancel)" --> L7
+  X[(Link loss)] -. "pause, clear pending,\nrequire verified REST" .-> L5
+```
+
+图注要点：实线为 V2 / V3 两条路径；虚线为故障处理；每层下方在论文图中标注“已实现 / 仿真 / 计划”。

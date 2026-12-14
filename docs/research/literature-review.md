@@ -27,9 +27,11 @@
 |C5|Iqbal, A. et al. (2024). MyoWare-based muscle switch for control, therapy, and communication in individuals with physical disabilities. *The Sciencetech* 5(1), 15–28；前身预印本 Iqbal, A. (2021). A wearable low-cost muscle activated switch for wireless control for the physically challenged patients. Research Square. doi:10.21203/rs.3.rs-1146360/v1|W（全文页面 + 预印本）|MyoWare + Arduino Pro Mini + BlueSMiRF（HID 鼠标），接笔记本上的 Grid 3：第 1 次收缩开始纵向扫描、第 2 次横向、第 3 次执行；另有环境控制与游戏化治疗。**无参与者、无定量结果、无独立确认步骤**|MyoWare 低成本开关 + 蓝牙 + AAC 扫描|依赖电脑上的 Grid 3；无评估；无确认/取消；本项目有事件级与沟通级评估|“MyoWare + 蓝牙 + AAC”本身不新，论文须明确引用；其列出的局限（电极位置、疲劳、干扰、连接）作为本项目威胁清单|
 |C6|Garcia-Conde, B. & James, C. J. (2016). On the development of a low-cost EMG switch for communication using minimal muscle contractions. *EMBC 2016*, 1668–1671. doi:10.1109/EMBC.2016.7591035|W（摘要）|低成本、便携 EMG 开关，检测眉部微小残余收缩，转成二值 Yes/No 信号，面向重度残障 / 闭锁综合征；19 名健康志愿者初步测试，约 87% 准确率；摘要未述算法|**“最小收缩 → 二值 Yes/No + 健康志愿者测试”与本项目高度重合**|只报告开关准确率；无 AAC 终端、无确认/取消、无断连与误发声评估；面部而非前臂|论文中必须引用并对比；它支持“健康志愿者可做技术可行性”的写法；本项目以沟通完整性区分|
 |C8|Caligari, M., Giardini, M. & Guenzi, M. (2022). Writing blindly in incomplete locked-in syndrome with a custom-made switch-operated voice-scanning communicator: a case report. *Brain Sci.* 12(11), 1523. doi:10.3390/brainsci12111523|W|单名不完全闭锁患者；机械杠杆单开关 + 纯听觉两级扫描（组 → 字母），笔记本运行；扫描间隔 1200 → 800 ms；两年随访仍使用，约 2 词/分钟，QUEST 2.0 评分|定制单开关扫描沟通器 + 长期使用|机械开关、笔记本、听觉扫描、单病例；无 EMG|扫描间隔调整与长期使用评价（QUEST）可作未来工作参考；听觉扫描对失语者理解负担大，本项目保留视觉 + 提示音|
+|C9|Control Bionics (Schorey, Ford, Wong). US 12,455,623 B2. *Multiple switching electromyography (EMG) assistive communications device.* 申请 2021-12-20（公开 2022-04-14）|W（USPTO 公报）|一个电极设备上设静息阈值与两级开关阈值；信号从静息升起再回落的一次事件，按幅度落入哪一区间输出第一或第二开关信号（或忽略超限）|“单通道多级幅度 → 多个开关”已有专利|本项目不使用幅度分级做两命令|**设计决定**：决策门 G1 只比较两种动作（张手 / 握拳）是否可分，不采用同一动作的幅度分级；并在论文中注明此先例|
+|C10|Control Bionics. US 11,853,478 B2. *Multi-modal switching controller for communication and control.* 2023-12-26 授权，优先权 2020-07-23|W（Justia）|控制器连接 EMG 等多种传感器、AAC 界面与受控设备；可选访问模式（含扫描）；检测有意信号后按模式解释|EMG + 扫描 + AAC 的控制器架构|本项目是单通道、单任务、开放实现，研究重点是完整性评估|引用为商业 / 专利现状，说明“EMG 驱动 AAC 扫描”属已知架构|
 |C7|Stepp Lab, Boston University & Madonna Rehabilitation Hospital (2017). sEMG-based switch design（开源项目页）|W|Arduino UNO + sEMG，患者特定阈值，输出等效机械开关的二值信号，开源 BOM 与校准说明|开源 sEMG AAC 开关|无评估数据；无终端|作为开源先例引用|
 
-**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。截至检索 #16，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
+**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。截至检索 #20，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
 
 ## 2. 可用参考（方法与指标）
 
@@ -59,6 +61,7 @@
 |B6|Koester & Simpson; Simpson & Koester (1999). Adaptive one-switch row-column scanning. *IEEE Trans. Rehabil. Eng.*|A|自适应扫描速率；本设计固定扫描率，作为未来工作|
 |B7|Clarkson, K. et al. (2019, 稿件). 失语与认知障碍者的图示问卷可靠性|W|失语组 test-retest 多数题达中等以上一致性；只作“需要评估方式适配失语”的背景，**不能**用来说明 Yes/No 回答可靠性|
 |B8|Russo, M. J., Prodan, V. et al. (2017). High-technology augmentative communication for adults with post-stroke aphasia: a systematic review. *Expert Rev. Med. Devices* 14(5), 355–370.|W（ASHA 证据图摘要）|30 项研究；未能确定改善功能沟通的最佳 AAC 干预模式；摘要未涉及运动/开关访问 → 需读全文确认“失语 AAC 研究很少讨论运动访问”这一缺口是否成立|
+|B9|Kherella, E., Shaughnessy, J., Belleza, F. A. & Xie, J. (2026). Using artificial intelligence to balance agency and efficiency in AAC devices for speech-impaired users. *Proc. HFES Annual Meeting*. doi:10.1177/10711813261484496|W（摘要）|设计原型，无参与者；把 AI 建议的效率与用户能动性（审阅、编辑、拒绝）作为相互牵制的设计目标 → 支撑 H5 的“确认代价”框架与 D004 的 L4 局限讨论|
 
 ## 4. 检索过程记录（2026-12-14）
 
@@ -82,6 +85,10 @@
 |14|Garcia-Conde James 2016（IEEE / Infona 摘要）|C6 摘要|**眉部 EMG → Yes/No，19 名健康志愿者，约 87%**：与“二值沟通 + 健康人测试”重合；新颖性仍成立于完整性评估与终端，但论文须正面对比|
 |15|Lee 2019 necklace switch participants|Caligari 2022；Russo 2017|新增 C8（定制单开关扫描沟通器）与 B8（失语 AAC 系统综述）|
 |16|Iqbal 2021 Research Square 预印本、2024 全文页|C5 细节|确认 C5 无参与者、无定量结果、无确认步骤|
+|17|EMG switch muscle fatigue threshold drift session calibration|Control Bionics US 12,455,623|**单通道多级幅度 → 两个开关已有专利**（C9）→ G1 不采用幅度分级|
+|18|US12455623 / Control Bionics claims|US 11,853,478（C10）|EMG + 扫描 + AAC 控制器架构已获专利；进一步确认新颖性只能落在评估方式与开放实现|
+|19|AAC unintended message accidental selection autonomy confirmation|Kherella 2026（B9）等|未找到量化“确认步骤代价 vs 非意图发声”的 EMG-AAC 实验；H5 保留|
+|20|trace replay differential testing reference implementation assistive device|仅通用软件专利|未见辅助技术领域用跨实现回放定位首差的研究；方法上属工程实践，论文中作为方法而非贡献核心|
 
 ## 5. 关于“确保没有人做过”
 
