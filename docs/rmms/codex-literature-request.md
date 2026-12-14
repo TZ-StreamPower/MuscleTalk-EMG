@@ -62,3 +62,13 @@
 ## 6. 后续（2026-12-14 晚）
 
 新增的文献遗漏核对（L1–L5）与本地 EMG 实测数据定位、同步要求，见 [codex-lit-check-and-emg-data-sync.md](codex-lit-check-and-emg-data-sync.md)。
+
+## Codex audit 2026-12-14
+
+1. 11-24 留存的 literature-management-agent.zip 内 research.json 明列 01 人群与运动障碍、02 sEMG 基础、03 MCI、04 AAC 与无障碍 HCI、05 实验方法、06 核心。11-24 对话把 06 定义为与当时 RQ 高度相关，并提到 CLASSIFICATION_REVIEW.md。未找到该文件或逐条 receipt。v0.1.0 topics.py 支持标题和摘要关键词、私有分类器或人工计划；没有证据表明 12 条由固定评分或前十二名产生。验收报告记录原生在线备份和一次获批事务，留存初版模板仅提示先备份。不能将具体 .bak、六组实际写入或操作者归因到某次运行。
+2. 六条的逐篇阅读程度未知。11-20 ACM 工作稿 [1]–[5] 可追溯其中五条，Guo 见 12-05 EN §05。Dietz 对应 AAC 参与背景。伙伴训练、生成式表达与康复偏离二元访问任务是合理解释，未见逐篇弃选确认。
+3. 11-20 进展明确为导师反馈后转向动作访问。无法确认第一篇触发文章。
+4. FES 在 11-20 已作为治疗方向排除。11-22 讨论同时提及工期。不是凭康复研究无效而排除。
+5. 未找到负责人签审过的原表。此轮 CSV 为候选增量重建，不能冒称原版。原项目工作区、CLASSIFICATION_REVIEW.md、分类计划与事务回执可用于后续核验，禁止提交私有源文件。
+6. [增量表](../../literature/literature_review.csv) 中 L1/L2 已核摘要和 DOI，其他题录为历史引文线索。H251 为 11-20 ACM 草稿，H256 为同日进展，D5 为 12-05 英文 RQ 工作稿。数字后缀用于定位来源，不是 Zotero key。CTRL-labs 按预印本和正式版对照处理。候选出现不代表已阅读全文；所有 verified=no。
+7. [论文仓 01 资料索引](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project/blob/91d5810b608121ef7a7988f750166bd1ef3904f8/report/01-sources.md) S06–08、S10–14 和 [04 证据表](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project/blob/91d5810b608121ef7a7988f750166bd1ef3904f8/report/04-evidence.md) 可追溯选文过程。此轮只补新增遗漏，未将原需求中的广泛检索或 P0 全文审查标为完成。

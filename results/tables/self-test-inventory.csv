@@ -1,0 +1,5 @@
+ref,experiment,date,source,relative_path_pattern,public_filename_alias,copy_bytes,copy_modified_date_utc,local_bytes,local_mtime,local_sha256,local_rows,protocol,planned_trials,validity,review
+A01,EXP02,2026-12-04,archive_metadata_only,pilot_data/experiment_02/EXP02_*_complete_waveform.*,EXP02_A_waveform.png,154709,2026-12-04,TBD,TBD,TBD,TBD,REST/OPEN/CLOSE,18,unverified,pending_original_review
+A02,EXP02,2026-12-04,archive_metadata_only,pilot_data/experiment_02/EXP02_*_complete_features.*,EXP02_A_features.webp,19296,2026-12-04,TBD,TBD,TBD,TBD,REST/OPEN/CLOSE,18,unverified,pending_original_review
+A03,EXP02,2026-12-04,archive_metadata_only,pilot_data/experiment_02/EXP02_*_complete_confusion.*,EXP02_A_confusion.webp,15276,2026-12-04,TBD,TBD,TBD,TBD,REST/OPEN/CLOSE,18,unverified,pending_original_review
+A04,EXP02,2026-12-04,archive_metadata_only,pilot_data/experiment_02/EXP02_*_complete_trials.*,EXP02_A_trials.csv,1210,2026-12-04,TBD,TBD,TBD,TBD,REST/OPEN/CLOSE,18,unverified,restricted_metadata_only
