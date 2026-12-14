@@ -30,3 +30,6 @@ This repository is now the active EMG codebase, initialised from the research re
 - `software/acquisition/reference/` holds legacy PhysioKit BLE scripts (reference, unverified). Keep device addresses local; write recordings only to git-ignored `data/raw/`.
 - Original recordings remain in `E:\PhysioKit`; never copy them into this repo or send them to external services.
 - Tests use SYNTHETIC data only. The "do not push without approval" rule was waived for the initial push by the owner's instruction; it applies again afterwards.
+
+## RMMS collaboration
+Read [.handoff/OPERATIONS.md](.handoff/OPERATIONS.md) and [.handoff/task.json](.handoff/task.json) at session start. Preserve the limits above. Update the task and evidence log in each authorised work PR. The historical roadmap is background only.

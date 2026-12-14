@@ -1,0 +1,12 @@
+{
+  "repo": "MuscleTalk-EMG",
+  "baseline": "b4f4a1ec7a4ac2e8cc14adb6917498d5b5504990",
+  "id": "EMG-001",
+  "owner": "Claude / review by Codex",
+  "status": "ready",
+  "blocker": "none",
+  "scope": "EXP03 合成事件契约审查，不启用真实采集、算法或固件",
+  "next": "读取 AAC 的 shared/input-protocol.json，比较 gateway.py 的命令与所需信号。写出 TRUE、FALSE、IDLE、REJECT 到 SWITCH、REST 或无输出的映射与未决条件。",
+  "accept": "用带 SYNTHETIC 标记的表描述重连、重复包、长按、有效静息与拒绝。注明不应期和置信度由哪一层处理，不把计划写成结果。",
+  "evidence": "https://github.com/TZ-StreamPower/MuscleTalk-EMG/commit/b4f4a1ec7a4ac2e8cc14adb6917498d5b5504990 (baseline only)"
+}

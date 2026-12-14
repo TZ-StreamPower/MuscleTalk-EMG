@@ -1,3 +1,7 @@
+> **RMMS · 2026-12-14** · [Handover](docs/rmms/README.md) · [Current task](.handoff/task.json) · [Agent workflow](.handoff/OPERATIONS.md) · [Live draft](https://github.com/TZ-StreamPower/MuscleTalk-EMG/pulls?q=is%3Apr+is%3Aopen+head%3Aautomation%2Fclaude-handoff)
+>
+> The active pipeline remains a skeleton. Legacy EXP00–02 scripts are historical references. EXP03 is proposed. Coursework evaluation is plan-only for participant data.
+
 # MuscleTalk-EMG
 
 **MuscleTalk-EMG** is the active EMG development repository for single-channel sEMG acquisition, processing and binary classification, with a gateway to [MuscleTalk-AAC](https://github.com/TZ-StreamPower/MuscleTalk-AAC). It was initialised from the research repository [EMG-MCI-AAC-RMMS-Individual-Project](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project) with full Git history; the research documents, templates and data governance are retained unchanged.
