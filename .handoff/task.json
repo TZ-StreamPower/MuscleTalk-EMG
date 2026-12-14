@@ -3,10 +3,10 @@
   "baseline": "b4f4a1ec7a4ac2e8cc14adb6917498d5b5504990",
   "id": "EMG-001",
   "owner": "Claude / review by Codex",
-  "status": "ready",
-  "blocker": "none",
+  "status": "review",
+  "blocker": "none（P1/P3/P4 需两仓负责人冻结合同后才能进入实现）",
   "scope": "EXP03 合成事件契约审查，不启用真实采集、算法或固件",
-  "next": "读取 AAC 的 shared/input-protocol.json，比较 gateway.py 的命令与所需信号。写出 TRUE、FALSE、IDLE、REJECT 到 SWITCH、REST 或无输出的映射与未决条件。",
+  "next": "Codex 复核 docs/rmms/log/EMG-001-2026-12-14.md。负责人决定 REST 置信度门槛（P1）、电平/边沿式激活（P3）与 seq 规则（P4）；开放开发阶段后再改 gateway 输出信号。",
   "accept": "用带 SYNTHETIC 标记的表描述重连、重复包、长按、有效静息与拒绝。注明不应期和置信度由哪一层处理，不把计划写成结果。",
-  "evidence": "https://github.com/TZ-StreamPower/MuscleTalk-EMG/commit/b4f4a1ec7a4ac2e8cc14adb6917498d5b5504990 (baseline only)"
+  "evidence": "https://github.com/TZ-StreamPower/MuscleTalk-EMG/commit/e14760255070febf92c0241777751d8ef3a397dc — docs/rmms/log/EMG-001-2026-12-14.md；静态映射与 SYNTHETIC-MT-001 对齐表，第一个预期差异在 E5/E6（低质量 REST）。仅运行骨架合成测试 2/2。未采集、未实现算法、未改固件，待人工复核。"
 }
