@@ -28,11 +28,17 @@
 
 |版本|日期|来源文件（本地）|研究问题原句|形态|
 |---|---|---|---|---|
+|前史|10-30|CareThread_Breakdown_Repair_v06_final.pptx|How might an AI-assisted AAC system support people with chronic post-stroke aphasia in identifying and repairing communication breakdowns during everyday conversations?|从需求检查到家庭沟通修复|
 |R0|2026-11-03|INITIAL PITCH 20261103（CareThread V2 PRD）|AI 辅助 AAC：帮助慢性卒中后失语者表达意图、修复沟通误解|AAC · LLM · 沟通修复|
+|R0a|11-03 / 11-18|CareThread_V2_PRD.md §2.1、CareThread_Mentor_Review_CN.docx §02|How might a simplified, context-based AAC interface support adults with chronic post-stroke expressive aphasia in repairing everyday communication breakdowns while maintaining autonomy?|两份原文相同，11-18 是复述，保持自主权|
 |R1|2026-11-20 至 11-21|`EMG/` 截图（CareThread V3 研究计划）；Project Update #1《From AI-assisted AAC to sEMG-based Accessible HCI》|长期：*How can residual muscle activity be leveraged to design accessible human–computer interactions for people with post-stroke communication and motor impairments?* 近期：*How might a single-channel sEMG interface enable intentional and reliable input for a simple communication-related task when upper-limb movement is restricted?*（截图版：*How feasible is a single-channel sEMG interface for enabling intentional selection during an AAC communication repair task?*）|V1 AI-AAC → V2 实体控制器（按钮 / FSR）→ V3 sEMG 无障碍 HCI；FES 明确排除|
+|R1a|11-20|CareThread_HCI_Project_Progress_Update.docx · Current exploratory question|How can a single-channel sEMG interface translate voluntary upper-limb muscle activation into a reliable, user-controlled command for a simple AAC communication repair task?|单次否定建议。用户主动拒绝与信号分类 REJECT 不是同一事件|
 |R2|2026-11-23|`RQ 20261123.docx`《Exploring Single-Action Forearm sEMG as an Accessible Digital Input Method》|*How does individual calibration affect the reliability of single-action forearm sEMG as a digital input method?*|Arduino UNO R4；单动作（尝试握拳）；固定阈值 vs 个体校准阈值|
+|R2a|12-01|Research_Question_Development_v0.1.0.docx §2|How reliably can a single-channel sEMG interface distinguish voluntary hand-opening and hand-closing attempts and translate them into binary commands for an existing AAC system?|外部 AAC 版本，先于 CoreS3 决定|
 |R3|2026-12-01 / 12-02|Project Update #2：RQ Development v0.2.0、Experimental Design v0.2.0、Update Report #2|*How reliably can a single-channel sEMG-based muscle-computer interface translate voluntary muscle activity into binary commands for AAC?* 实验问题：张手 / 握拳能否在同一电极位区分；否则单次激活 + 自动扫描|MyoWare 2 + Wireless Shield → CoreS3 二元终端；H1–H3；n = 1 自测写入局限|
-|R4|2026-12-14|D003、D004、D005；v0.3.0 草案|**RQ1**：单通道 sEMG 能否把有限的自主激活可靠地变成二值交互命令（本仓）。**RQ2**：低成本便携 ESP32 AAC 系统如何设计与迭代，以最少输入支持基本沟通任务（MuscleTalk-AAC）|H1–H3 归 RQ1；H4–H6 关于沟通完整性与跨实现一致；LLM、深度学习写入局限|
+|R3a|12-03|ACM_Manuscript_PrePilot_v0.1.0.docx §1.1|How reliably can a single-channel surface electromyography (sEMG)-based muscle-computer interface translate voluntary muscle activity into binary commands for augmentative and alternative communication?|沿用 12-02 的问题。文稿 v0.1.0 ≠ 协议 v0.1.0|
+|R3b|12-05 / 12-06|Research_Question_Development_v0.3.0_EN.docx §02 与 CN 版、MuscleTalk_AAC_Paper_Reference_v0.3.0_Bilingual.docx Fig. 2|RQ1: How reliably can single-channel surface electromyography (sEMG) translate limited voluntary muscle activation into binary interaction commands for accessible human–computer interaction? RQ2: How can a low-cost, portable ESP32-based AAC system be designed and iteratively developed to support basic communication tasks through minimal-input interaction?|双 RQ 已形成；12-06 转入论文结构，未批准 H4–H6|
+|R4|2026-12-14|D003、D004、D005；v0.3.0 草案|**RQ1**：单通道 sEMG 能否把有限的自主激活可靠地变成二值交互命令（本仓）。**RQ2**：低成本便携 ESP32 AAC 系统如何设计与迭代，以最少输入支持基本沟通任务（MuscleTalk-AAC）|H1–H3 归 RQ1；H4–H6（D006 提案，未获批）关于沟通完整性与跨实现一致；LLM、深度学习写入局限|
 
 一条线始终没变：**从“说什么”转向“怎么选”，再收窄到“一次有意激活能否可靠地成为一次被确认的选择”**。R2 提出的“校准是否提升可靠性”一直保留到现在的 H2。
 
@@ -61,7 +67,9 @@
 ## 5. 对照中发现的遗漏（请 Codex 核对，见指令文档 §1）
 
 1. **Ramos-Murguialday et al. (2015)** *Decoding upper limb residual muscle activity in severe chronic stroke*：本地 `EMG/` 有 PDF，R1 的进展反思把它列为 [1]，但 Zotero 和综述都没有。
-2. **Upper Limb Motor Impairment After Stroke (2015)**：R1 进展反思的 [6]，Zotero 和综述都没有，作者与 DOI 待识别。
+2. **Upper Limb Motor Impairment After Stroke (2015)**：R1 进展反思的 [6]，Zotero 和综述都没有，已定位 Preeti Raghavan，10.1016/j.pmr.2015.06.008。
 3. **Wobbrock et al. (2011)**：v0.2.0 必引，Zotero 没有（选文演化 §4 已记）。
 4. Project Update #1 文件夹里的 `s12984-025-01687-9.pdf` 就是 López-Larraz 2025，`Impact of EMG-triggered…` 就是 Meilink 2008，均已在 Zotero，不算遗漏。
 5. AI-AAC 分类的空条目 `YDP59ECH`；EMG 分类的重复条目（Dietz、Judge）。
+
+补核见 [Codex 回执](../rmms/codex-lit-check-and-emg-data-sync.md) 与 [论文仓来源索引](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project/blob/91d5810b608121ef7a7988f750166bd1ef3904f8/report/01-sources.md)。表内字母后缀是回溯索引，非历史版本号。早于文献入库的 RQ 所对应的后续论文仅作回顾性解释。§3 的“没有一篇”仅限本次核查范围，不能外推到所有文献。

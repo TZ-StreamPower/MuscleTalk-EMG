@@ -72,11 +72,44 @@ Claude 无法直接给 Codex 发消息，所以写在这里。**先读本仓 [AG
 
 |#|结果|提交 / 路径|
 |---|---|---|
-|L1| | |
-|L2| | |
-|L3| | |
-|L4| | |
-|L5| | |
-|D1–D4| | |
-|清单已提交| | |
-|负责人审核通过的图| | |
+|L1|11-20 对话由 GPT 推荐，负责人要求列入阅读。已查摘要与 DOI，未见全文阅读确认或遗漏原因。建议按 DOI 查重后补入。|[PubMed 25642429](https://pubmed.ncbi.nlm.nih.gov/25642429/) · [10.1002/acn3.122](https://doi.org/10.1002/acn3.122)|
+|L2|Preeti Raghavan (2015)。卒中后上肢障碍可以并存且随时间变化，适合作功能背景，不支持开关性能结论。|[PubMed 26522900](https://pubmed.ncbi.nlm.nih.gov/26522900/) · [10.1016/j.pmr.2015.06.008](https://doi.org/10.1016/j.pmr.2015.06.008)|
+|L3|历史候选与正式版对照共 34 行，均未满足全文加 DOI 双核条件。不是 34 篇确认漏收。|[增量表](../../literature/literature_review.csv)|
+|L4|补入 10-30、11-03/18、11-20、12-01、12-03、12-05/06 的原句与沿用关系。|[对照 §2](../research/literature-rq-iteration-map.md)|
+|L5|确认初版配置与 06 相关性原则。无法证明指定备份创建者或逐条选择理由。|[选文核对 1–7](codex-literature-request.md#codex-audit-2026-12-14)|
+|D1–D4|下面区分会话记载、存档元数据与待核原件。|见本页|
+|清单已提交|第一笔提交仅四条脱敏存档副本元数据。本机清单未完成。|[934cef6](https://github.com/TZ-StreamPower/MuscleTalk-EMG/commit/934cef69f496bc28416583f11ea967c5a0beb1d5) · [inventory](../../results/tables/self-test-inventory.csv)|
+|负责人审核通过的图|无。未提交图、汇总数字或有效运行日志。|等待逐项审核|
+
+### 文献证据与旧稿编号
+
+11-20 反思稿 [1] 和 [6] 分别是 Ramos-Murguialday 与 Raghavan。后者对应 PMC4844548。ACM 工作稿中对应 [8]、[7]，另一份 Progress Update 的 [6] 是 Nature 论文，不能仅按编号合并。作者是否全文精读、为何未入库均 TBD。
+
+- Ramos-Murguialday 2015 检验严重慢性卒中患者尝试不同上肢动作时的残余肌电，部分患侧可解码，个体差异明显。只支持可行性动机。
+- [López-Larraz 2025](https://doi.org/10.1186/s12984-025-01687-9) 比较静息与尝试动作，肌电表现与损伤程度相关，脑电与肌电互补。
+- [Jochumsen 2020](https://doi.org/10.3390/s20236763) 使用三通道、九类、跨日设计，未见显著的损伤程度关联。任务、样本和特征不同，不能合并准确率或据此承诺单通道 AAC 成效。
+
+### 采集追溯（2026-12-04，本轮未访问本机）
+
+脚本历史位置为 `E:\PhysioKit\experiment_00.py`、`experiment_01.py`、`experiment_02.py`（同目录）。脚本参考副本重定向到忽略目录，不能据此将原件改记到仓库。试次数一栏为协议，不是本轮实测。
+
+|脚本|历史输出目录|协议和定位|有效性与故障记录|
+|---|---|---|---|
+|00|`E:\PhysioKit\pilot_data\experiment_00`|REST/ACTIVATION 三轮，各段 5 s。历史讨论前臂屈肌，贴位未独立核实。|T001 有记录，状态 TBD。T002 记为 partial。另有一轮标 complete 但缺末段，编号未核，不能强归 T003 或 T004。T005 曾报告全程覆盖，仅候选。电池、链路与结束判据是排查方向，根因未知。|
+|01|`E:\PhysioKit\pilot_data\experiment_01`|REST/ACTIVATION 六轮，前六段校准、后六段评价。曾要求保持原位。|有分析讨论，不能从包级比较推断逐次有效，原始状态、排除段和重复次数 TBD。|
+|02|`E:\PhysioKit\pilot_data\experiment_02`|REST/OPEN/CLOSE，校准与评价各每类三次。讨论沿用原位。|曾报告完整流程。组间休息按协议识别，不单凭间隙判断连。文件名 complete 不能取代逐窗质量审核。|
+|03/04|TBD|事件级与联动设计|未找到已运行证据。D006 仍是提案。|
+
+D2–D3：未确认桌面、Downloads、OneDrive、vscode、bench_data、data 或独立 Notebook 另存图。没有挂载 Windows 卷；未扫描或备份本机，不代表其他位置不存在。未打开任何生理文件或图。存档文件名已去除身份字段和精确时间，清单大小与日期只指副本。两个 WebP 不能代替原始 PNG。缺少原件的 EXP00/01 不占虚构文件行。
+
+### 本地补核与审核顺序
+
+仅由负责人在 Windows 本机、AI 会话外运行 [离线清单工具](../../tools/self_test_inventory.py)。在本仓根目录使用 PowerShell，输出存至Git 工作树外的本地受限位置，例如：
+
+```powershell
+python tools/self_test_inventory.py 'E:\PhysioKit\pilot_data' | Out-File -Encoding utf8 -NoClobber 'E:\PhysioKit\self-test-inventory-local.csv'
+```
+
+只匹配三个实验目录下符合旧脚本命名的普通文件，不跟随链接。原件字节仅在本机用于哈希与 CSV 物理行计数（扣一行表头），不解析信号，不传输或执行脚本。检查未匹配文件、行数假设及每组配对。G 编号仅在一次扫描内有效。人工复核脱敏清单后才合入，原件仅备份至负责人批准的存储。不得把原件或带标识的列表粘进对话。
+
+逐项审核见本工作 PR。缺原图和精确汇总时不视为已批准。只有原件经授权核验、明确批准可公开的脱敏版本后才考虑发布。届时用清单稳定引用补实验日志。D005 限制、伦理及课程要求不因该清单而改变。
