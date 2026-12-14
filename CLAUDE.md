@@ -11,6 +11,7 @@ Claude-specific notes:
 For cross-repository engineering history and synthetic checks, see [RMMS handover](docs/rmms/README.md). Existing research rules take precedence.
 
 ## Current assignment
+@docs/rmms/START-HERE.md
 @.handoff/OPERATIONS.md
 @.handoff/task.json
 

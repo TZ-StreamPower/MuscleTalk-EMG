@@ -1,5 +1,7 @@
 # RMMS · EMG 接手入口
 
+**[Claude 新会话 · 从这里开始](START-HERE.md)**
+
 先读 [AGENTS](../../AGENTS.md)、[范围](../../RESEARCH_SCOPE.md)、[预实验设计](../research/v0.2.0/README.md) 和 [数据规则](../DATA_GOVERNANCE.md)。本页不改变协议。课程当前只写参与者评估计划，不采集参与者数据。
 
 完整交接见 MuscleTalk-AAC 同级工作区 docs/rmms/README.md 或 [开发分支合入后的入口](https://github.com/TZ-StreamPower/MuscleTalk-AAC/tree/feature/v0.5.5-final-product-integration/docs/rmms)。合入前使用配套 AAC 文档 PR。先读 02 实验、03 接口、05 评估、07 下一轮任务。
