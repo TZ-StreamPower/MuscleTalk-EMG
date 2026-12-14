@@ -1,6 +1,6 @@
 # RMMS · EMG 接手入口
 
-**[Claude 新会话 · 从这里开始](START-HERE.md)**
+**[Claude 新会话 · 从这里开始](START-HERE.md)** · [Claude ↔ Codex 协作对齐与交接问卷](https://github.com/TZ-StreamPower/MuscleTalk-AAC/blob/claude/aac-001-synthetic-mt-001/docs/rmms/09-codex-alignment.md)（EMG 相关题：B1–B6、C1–C5、D5–D6）
 
 先读 [AGENTS](../../AGENTS.md)、[范围](../../RESEARCH_SCOPE.md)、[预实验设计](../research/v0.2.0/README.md) 和 [数据规则](../DATA_GOVERNANCE.md)。本页不改变协议。课程当前只写参与者评估计划，不采集参与者数据。
 
