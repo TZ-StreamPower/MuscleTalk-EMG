@@ -3,6 +3,9 @@ data/raw/*
 data/processed/*
 data/metadata/*
 !data/raw/.gitkeep
+# D007: owner's own self-test recordings are published
+!data/raw/self-test/
+!data/raw/self-test/**
 !data/processed/.gitkeep
 !data/metadata/.gitkeep
 experiments/pilot/*

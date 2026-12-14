@@ -48,25 +48,27 @@ Claude 无法直接给 Codex 发消息，所以写在这里。**先读本仓 [AG
 |experiment_01|同上，另有 `<name>_metrics.csv`|
 |experiment_02|`<base>_packets.csv`、`_events.csv`、`_trials.csv`、`_waveform.png/.pdf`、`_features.png/.pdf`、`_confusion.png/.pdf`、`_summary.json`（含 balanced_accuracy）|
 
-## 3. 同步：哪些能进仓库，哪些不能
+## 3. 同步：原始数据与图都进仓库（负责人决策 D007）
 
-依据 [DATA_GOVERNANCE.md](../DATA_GOVERNANCE.md) 与决策 D005（研究者自测数据属 Restricted，只留本地，不进 Git、不进 AI 工具）：
+负责人 2026-12-14 19:48 UTC 在项目线程中决定“原始数据也进仓库”，已记为 `iterations/decision_log.csv` D007，并在 [DATA_GOVERNANCE.md](../DATA_GOVERNANCE.md)、AGENTS.md、RESEARCH_SCOPE.md 写入例外；`.gitignore` 已放开 `data/raw/self-test/`。例外**只覆盖负责人本人（P001）的自测记录**。
 
-|类别|示例|处理|
+|类别|示例|放到哪里|
 |---|---|---|
-|原始记录|`*_packets.csv`、`*_<status>.csv`、`*_events.csv`、`*_trials.csv`|**不进仓库**。留在本机，并按负责人要求备份到批准的存储。只在仓库写清单（见下）|
-|清单（元数据）|文件名、相对路径、大小、修改日期、SHA-256、行数、协议、试次数、是否有效|写入 `results/tables/self-test-inventory.csv`（可提交；不含任何信号值、设备地址或个人信息）|
-|聚合结果|`*_summary.json` 中的 balanced accuracy、混淆矩阵计数、阈值（倍数，不含原始 µV 值）|**负责人逐项审核后**整理到 `results/tables/self-test-summary.csv`|
-|图|`_waveform`、`_features`、`_confusion` 的 PNG|**负责人逐张审核后**复制到 `results/figures/self-test/`，文件名改成 `<日期>_<实验>_<图类型>.png`，去掉任何设备地址或个人标识；每张在 `results/figures/self-test/README.md` 写一句说明（实验、日期、是否有效、对应 H1/H2）。PDF 版不提交|
+|原始记录|`*_packets.csv`、`*_<status>.csv`、`*_events.csv`、`*_trials.csv`、`*_metrics.csv`、`*_summary.json`|`data/raw/self-test/<YYYY-MM-DD>_experiment_0X_<run>/`，保留原文件名|
+|清单|原始本地路径、新路径、大小、修改日期、原文件 SHA-256、行数、协议、试次数、是否有效（D4）|`results/tables/self-test-inventory.csv`|
+|聚合结果|balanced accuracy、混淆矩阵计数、阈值|`results/tables/self-test-summary.csv`|
+|图|`_waveform`、`_features`、`_confusion` 的 PNG，以及 D3 的分析图|`results/figures/self-test/<日期>_<实验>_<图类型>.png`，`README.md` 每张一句说明（实验、日期、是否有效、对应 H1/H2）。PDF 版不提交（`*.pdf` 被忽略）|
 
 操作顺序：
 
-1. 只读扫描 D2 的路径，生成清单，提交清单（第一次提交只含清单）。
-2. 把拟同步的图与聚合数字列给负责人，等负责人在 PR 里逐项确认。
-3. 确认后再提交图与汇总表；`iterations/iteration_log.csv` 为每次有效运行补一行（版本、目标、改动、证据指向清单行号）。
-4. 提交前运行 `git status`、`git diff --cached --stat`，确认没有 `*.csv` 原始记录、`.pdf`、设备地址（`XX:XX:XX:XX:XX:XX` 以外的 MAC）。
+1. 用 shell 复制文件（不要把记录内容打印或贴进任何 AI 会话，AGENTS.md 第 3 条仍然有效）。
+2. 提交前检查并去掉：设备 MAC 地址（只允许占位符 `XX:XX:XX:XX:XX:XX`）、真实姓名、自由文本备注里的个人信息、绝对路径里的用户名。被修改过的文件在清单里注明“已清理”，SHA-256 仍记原文件的。
+3. 文件名若命中 `.gitignore` 的其他规则（如 `**/participant*`、`**/raw_*.csv`），先改名；不要用 `git add -f` 绕过 MAC / 密钥类规则。
+4. `iterations/iteration_log.csv` 为每次有效运行补一行（版本、目标、改动、证据指向清单行号）；失败或中断的运行也入库并在清单标“无效”，论文保留负面结果。
+5. 提交前运行 `git status`、`git diff --cached --stat`，确认没有别人的数据、密钥或 `.env`。
+6. 在 PR 描述里写明：这些是 pilot 前的探索记录，不是 v0.2.0 / v0.3.0 的正式实验结果。
 
-不要做的事：不运行旧采集脚本；不把原始 CSV 内容贴进任何 AI 会话；不把实测结果写成 v0.2.0 / v0.3.0 正式实验结果（这些是 pilot 前的探索记录，论文中应标为预试验 / 探索性）。
+不要做的事：不运行旧采集脚本；不提交负责人以外任何人的数据。
 
 ## 4. 回执（Codex 填写）
 
@@ -78,5 +80,5 @@ Claude 无法直接给 Codex 发消息，所以写在这里。**先读本仓 [AG
 |L4| | |
 |L5| | |
 |D1–D4| | |
-|清单已提交| | |
-|负责人审核通过的图| | |
+|原始数据已提交（路径 / 提交）| | |
+|清单与图已提交| | |

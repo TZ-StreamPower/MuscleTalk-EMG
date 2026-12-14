@@ -27,7 +27,7 @@ UCL RMMS individual project. The current pre-pilot design is in `docs/research/v
 This repository is now the active EMG codebase, initialised from the research repo (history preserved). Research rules above still apply.
 - Pipeline: `software/acquisition` → `processing` → `classification` → `aac_gateway` → MuscleTalk-AAC. Currently skeletons only; do not start full algorithm development until the owner opens that phase.
 - AAC integration: map recognition states to the MuscleTalk-AAC input protocol (`shared/input-protocol.json`, v0.2.0, in MuscleTalk-AAC-Docs). REST/IDLE, REJECT and disconnection emit no selection; require rest before re-arming.
-- `software/acquisition/reference/` holds legacy PhysioKit BLE scripts (reference, unverified). Keep device addresses local; write recordings only to git-ignored `data/raw/`.
+- `software/acquisition/reference/` holds legacy PhysioKit BLE scripts (reference, unverified). Keep device addresses local; write recordings only to git-ignored `data/raw/`. Exception D007: the owner's own self-test recordings may be committed under `data/raw/self-test/` (see `docs/DATA_GOVERNANCE.md`).
 - Original recordings remain in `E:\PhysioKit`; never copy them into this repo or send them to external services.
 - Tests use SYNTHETIC data only. The "do not push without approval" rule was waived for the initial push by the owner's instruction; it applies again afterwards.
 
