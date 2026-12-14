@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v6，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v7，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -308,3 +308,26 @@ send(1,'REST',0.95,5000); send(2,'SWITCH',0.9,5600);       // -> speechEventSeq 
 ```
 
 这条证据把 v0.2.0 表中“Link lost / stale packet → Invalidate old answer”从设计意图变成了可检验的缺陷，是 H4 与合同 v0.3 “断连清除待确认”一条的直接依据。
+
+---
+
+## 附录 D · 论文用英文：假设表与结论段落模板
+
+### D.1 Hypotheses (for Section 4)
+
+| ID | Hypothesis | Null | Unit |
+|---|---|---|---|
+| H1 | Envelope amplitude during attempted activation is distinguishable from rest at one fixed forearm site. | No systematic difference. | Trial |
+| H2 | A session-calibrated threshold yields higher activation balanced accuracy than a fixed threshold on the same held-out trials. | No improvement. | Session |
+| H3 | With explicit confirmation, prompted Yes/No task success reaches the pre-registered engineering target [90%]. | Target not reached. | Prompt |
+| H4 | With confirmation and the v0.3 event contract, no unconfirmed, post-cancel, stale or duplicate utterance occurs under scripted faults and cued non-communicative movements. | At least one violation. | Opportunity |
+| H5 | Compared with direct selection, explicit confirmation reduces unintended utterances at a measurable cost in time and activations per correct answer. | No difference. | Phase (single-case) |
+| H6 | The Python reference, web engine and CoreS3 firmware make identical event-level decisions on the same SYNTHETIC traces. | At least one divergence. | Event |
+
+### D.2 Conclusion paragraph templates (fill after analysis; delete the unused branch)
+
+**RQ1.** "In researcher self-testing (n = 1) with low-effort forearm activation, activation and rest envelopes [were / were not] separable at the selected site (H1), and session calibration [improved balanced accuracy by x–y points across three sessions / did not consistently improve accuracy] (H2). False activations during no-intent periods were [r per minute]; [k] of [n] prompts were missed. These results describe one healthy participant and do not indicate performance for people with post-stroke motor impairment."
+
+**RQ2.** "On the standalone CoreS3 terminal, explicit confirmation achieved [x/60] prompted Yes/No successes (H3). Across [96] confirmation-condition opportunities, including link losses and cued non-communicative movements, we observed [no / k] integrity violations (H4; 95% upper bound [3.1%] when none occurred). Relative to direct selection, confirmation [prevented u unintended utterances at a median cost of t s and a activations per correct answer / showed no consistent difference across three replications] (H5). All three implementations [agreed on every event of eight SYNTHETIC traces / first diverged at <layer> in <trace>] (H6)."
+
+**Overall.** "MuscleTalk shows that a single-channel sEMG switch can drive a minimal bilingual AAC terminal [while preserving / but did not yet preserve] the user's control over what is said under the tested conditions. The main open question is whether these properties hold for people with post-stroke aphasia and upper-limb impairment, whose activation, fatigue and comprehension differ from the researcher's; this requires an approved study with the intended users. The L4 language-model extension was excluded from evaluation and is left for future work."
