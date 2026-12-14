@@ -31,7 +31,7 @@
 |C10|Control Bionics. US 11,853,478 B2. *Multi-modal switching controller for communication and control.* 2023-12-26 授权，优先权 2020-07-23|W（Justia）|控制器连接 EMG 等多种传感器、AAC 界面与受控设备；可选访问模式（含扫描）；检测有意信号后按模式解释|EMG + 扫描 + AAC 的控制器架构|本项目是单通道、单任务、开放实现，研究重点是完整性评估|引用为商业 / 专利现状，说明“EMG 驱动 AAC 扫描”属已知架构|
 |C7|Stepp Lab, Boston University & Madonna Rehabilitation Hospital (2017). sEMG-based switch design（开源项目页）|W|Arduino UNO + sEMG，患者特定阈值，输出等效机械开关的二值信号，开源 BOM 与校准说明|开源 sEMG AAC 开关|无评估数据；无终端|作为开源先例引用|
 
-**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。截至检索 #22，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
+**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。截至检索 #25，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
 
 ## 2. 可用参考（方法与指标）
 
@@ -64,6 +64,7 @@
 |B7|Clarkson, K. et al. (2019, 稿件). 失语与认知障碍者的图示问卷可靠性|W|失语组 test-retest 多数题达中等以上一致性；只作“需要评估方式适配失语”的背景，**不能**用来说明 Yes/No 回答可靠性|
 |B8|Russo, M. J., Prodan, V. et al. (2017). High-technology augmentative communication for adults with post-stroke aphasia: a systematic review. *Expert Rev. Med. Devices* 14(5), 355–370.|W（ASHA 证据图摘要）|30 项研究；未能确定改善功能沟通的最佳 AAC 干预模式；摘要未涉及运动/开关访问 → 需读全文确认“失语 AAC 研究很少讨论运动访问”这一缺口是否成立|
 |B9|Kherella, E., Shaughnessy, J., Belleza, F. A. & Xie, J. (2026). Using artificial intelligence to balance agency and efficiency in AAC devices for speech-impaired users. *Proc. HFES Annual Meeting*. doi:10.1177/10711813261484496|W（摘要）|设计原型，无参与者；把 AI 建议的效率与用户能动性（审阅、编辑、拒绝）作为相互牵制的设计目标 → 支撑 H5 的“确认代价”框架与 D004 的 L4 局限讨论|
+|B10|Nishida, D. et al. (2025). Noncontact gesture-based switch improves communication speed and social function in advanced Duchenne muscular dystrophy: a case report. *Healthcare* 13(22), 2989. doi:10.3390/healthcare13222989|W|深度相机非接触开关，单病例；文字输入 12 → 30 字符/分钟，SUS 82.5 → 90；作者指出单病例、无对照、日志丢失 → 支持“吞吐量 + 可用性 + 参与”组合评估，也提醒单病例报告要预先保护日志|
 
 ## 4. 检索过程记录（2026-12-14）
 
@@ -93,6 +94,9 @@
 |20|trace replay differential testing reference implementation assistive device|仅通用软件专利|未见辅助技术领域用跨实现回放定位首差的研究；方法上属工程实践，论文中作为方法而非贡献核心|
 |21|autobiographical design HCI first-person research|Neustaedter & Sengers 2012；Desjardins et al. 2021（M13）|自测有 HCI 方法学定位|
 |22|single-case experimental design n-of-1 assistive technology|Lobo et al. 2017（M12）|S3 改为 A-B-A-B × 3 会话；按 SCRIBE 报告|
+|23|表面肌电 开关 辅助沟通 失语 嵌入式（中文）|英文结果为主；一条 JSLHR 2020（doi:10.1044/2020_JSLHR-20-00171）无法打开|中文网页检索未命中相关中文研究；需在 CNKI / 万方复查（已列入 Codex 需求）；JSLHR 条目待识别|
+|24|BCI yes/no communication confirmation verification trade-off|P300 拼写器相关、速度-准确率权衡框架（arXiv 2606.00106）|BCI 领域有显式控制速度-准确率权衡的方法，可在 Discussion 中类比 H5；未见 EMG-AAC 中的同类量化|
+|25|single-channel EMG binary communication standalone speech output 2024–2026|主要为无声言语 EMG（多通道）与 MEG 是/否解码|与本项目不同问题（言语解码 vs 开关访问）；**未发现新的直接竞争工作**；另得 Nishida 2025（B10）|
 
 ## 5. 关于“确保没有人做过”
 

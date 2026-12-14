@@ -20,6 +20,7 @@
 |P1|Control Bionics WO2019099831A1 / US11284844B2（C3）|权利要求 1 的范围；是否描述“确认后才发声”或断连处理|
 |P1|Candrea et al. (2024)（M1）|假阳性/分钟、检测延迟的定义与页码|
 |P1|Koester & Simpson（M2）|“0.65 规则”的原文表述与页码|
+|P1|未识别条目 JSLHR 2020，doi:10.1044/2020_JSLHR-20-00171（中文检索时出现，网页无法打开）|识别题目；若涉及 EMG / AAC 访问，评估是否属于相近实验|
 |P2|López-Larraz et al. (2025)、Dietz et al. (2020)、Wobbrock et al. (2011)、Eddy et al. (CHI 2026)|v0.2.0 已列，补页码与支持范围|
 
 ## 3. 需要新检索的主题
