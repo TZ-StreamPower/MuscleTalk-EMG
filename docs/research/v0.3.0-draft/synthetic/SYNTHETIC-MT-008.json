@@ -1,0 +1,68 @@
+{
+ "label": "SYNTHETIC — scripted event trace for S0 conformance; not device or participant data",
+ "protocol_rev": "0.3-draft",
+ "profile": "binary-autoscan",
+ "research_page": [
+  "Yes",
+  "No",
+  "Pause"
+ ],
+ "fields": [
+  "t_ms",
+  "kind",
+  "seq",
+  "signal",
+  "c",
+  "note"
+ ],
+ "case_id": "SYNTHETIC-MT-008",
+ "title": "Malformed and blocked inputs",
+ "events": [
+  [
+   0,
+   "PKT",
+   1,
+   "REST",
+   0.95,
+   ""
+  ],
+  [
+   600,
+   "RAW",
+   null,
+   null,
+   null,
+   "2,LEFT,0.9 via EMG_BLE"
+  ],
+  [
+   700,
+   "RAW",
+   null,
+   null,
+   null,
+   "3,SELECT,0.9"
+  ],
+  [
+   800,
+   "RAW",
+   null,
+   null,
+   null,
+   "4,SWITCH (no confidence)"
+  ],
+  [
+   900,
+   "RAW",
+   null,
+   null,
+   null,
+   "5,IDLE,0.9"
+  ]
+ ],
+ "expect": {
+  "LEFT": "EXPERIMENTAL_BLE_BLOCKED",
+  "SELECT": "parse error (dropped; should be logged)",
+  "no_conf": "MISSING_CONFIDENCE",
+  "IDLE_token": "must not re-arm under v0.3 (currently parsed as REST)"
+ }
+}

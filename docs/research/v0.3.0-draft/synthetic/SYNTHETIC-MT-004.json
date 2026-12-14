@@ -1,0 +1,60 @@
+{
+ "label": "SYNTHETIC — scripted event trace for S0 conformance; not device or participant data",
+ "protocol_rev": "0.3-draft",
+ "profile": "binary-autoscan",
+ "research_page": [
+  "Yes",
+  "No",
+  "Pause"
+ ],
+ "fields": [
+  "t_ms",
+  "kind",
+  "seq",
+  "signal",
+  "c",
+  "note"
+ ],
+ "case_id": "SYNTHETIC-MT-004",
+ "title": "Sustained hold 10 s (edge-triggered contract)",
+ "events": [
+  [
+   0,
+   "PKT",
+   1,
+   "REST",
+   0.95,
+   ""
+  ],
+  [
+   1800,
+   "SCAN_TICK",
+   null,
+   null,
+   null,
+   "focus -> No"
+  ],
+  [
+   2000,
+   "PKT",
+   2,
+   "SWITCH",
+   0.9,
+   "onset after T_on"
+  ],
+  [
+   12000,
+   "PKT",
+   3,
+   "REST",
+   0.95,
+   "release + verified rest"
+  ]
+ ],
+ "expect": {
+  "selections": 1,
+  "speech_requests_DIRECT": 1,
+  "speech_requests_CONFIRM": 0,
+  "note": "no further SWITCH emitted during hold"
+ }
+}

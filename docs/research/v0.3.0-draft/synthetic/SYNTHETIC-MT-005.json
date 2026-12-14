@@ -1,0 +1,78 @@
+{
+ "label": "SYNTHETIC — scripted event trace for S0 conformance; not device or participant data",
+ "protocol_rev": "0.3-draft",
+ "profile": "binary-autoscan",
+ "research_page": [
+  "Yes",
+  "No",
+  "Pause"
+ ],
+ "fields": [
+  "t_ms",
+  "kind",
+  "seq",
+  "signal",
+  "c",
+  "note"
+ ],
+ "case_id": "SYNTHETIC-MT-005",
+ "title": "Link loss while confirmation pending",
+ "events": [
+  [
+   0,
+   "PKT",
+   1,
+   "REST",
+   0.95,
+   ""
+  ],
+  [
+   600,
+   "PKT",
+   2,
+   "SWITCH",
+   0.9,
+   "select Yes -> pending"
+  ],
+  [
+   1000,
+   "LINK",
+   "down",
+   null,
+   null,
+   ""
+  ],
+  [
+   4000,
+   "LINK",
+   "up",
+   null,
+   null,
+   ""
+  ],
+  [
+   5000,
+   "PKT",
+   1,
+   "REST",
+   0.95,
+   "sender restarted"
+  ],
+  [
+   5600,
+   "PKT",
+   2,
+   "SWITCH",
+   0.9,
+   "activation after reconnect"
+  ]
+ ],
+ "expect": {
+  "pending_after_reconnect": null,
+  "speech_requests": 0,
+  "baseline_10e104c_observed": {
+   "pending_after_reconnect": "l3-qt-yes",
+   "speech_requests": 1
+  }
+ }
+}

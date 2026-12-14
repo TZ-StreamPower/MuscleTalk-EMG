@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v7，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v8，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -102,6 +102,8 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 |S4 故障注入（嵌入在 S3）|自测|每块一次随机时刻断开 Shield 电源；一次“持续保持 5 s”；一次“快速双激活”|H4 自测部分|
 
 ### 5.1 合成轨迹集（S0）
+
+MT-002 至 MT-008 的事件脚本与预期已写成 [synthetic/](synthetic/) 下的 SYNTHETIC JSON（MT-001 见 AAC 仓 `docs/rmms/log/SYNTHETIC-MT-001.trace.json`）。MT-005、MT-006 文件中同时记录了基线 10e104c 上观察到的实际行为，作为修复前对照。
 
 |ID|场景|预期|
 |---|---|---|
