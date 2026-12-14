@@ -58,3 +58,7 @@
 7. 负责人提到的“完整迭代文档（云端备份）”中，与选文有关的段落请摘出或给出路径（问卷 E6）。
 
 交付：在同一个工作 PR 中修改 `docs/research/literature-selection-evolution.md` 与本节；不提交 PDF、Zotero 数据库或批注原文。
+
+## 6. 后续（2026-12-14 晚）
+
+新增的文献遗漏核对（L1–L5）与本地 EMG 实测数据定位、同步要求，见 [codex-lit-check-and-emg-data-sync.md](codex-lit-check-and-emg-data-sync.md)。

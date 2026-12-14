@@ -177,3 +177,7 @@
 1. 全部核心文献中，与本项目“EMG 开关驱动 AAC”直接重叠的仍只有 Lee 2019、Judge 2025、Cler 2016 与 Stepp Lab 手册；没有一篇评估确认 / 取消、误发声或断连后的旧答案。新颖性边界（§1 结论）不变。
 2. 两处要在论文中小心表述：López-Larraz（EMG 准确率与损伤相关）与 Jochumsen（无关联）结论不同；CTRL-labs 应引用 Nature 2025 正式版。
 3. Zotero 整理建议（Claude 不改库，按 literature-management-agent 的规则须负责人批准）：合并 3 组重复；把 Li 2018 下的 Lee 2019 PDF 移回；补录 Wobbrock 2011、Garcia-Conde 2016、Iqbal 2024、Control Bionics 专利、Candrea 2024。
+
+## 8. 与 RQ 迭代的对照（2026-12-14）
+
+Zotero 两个分类的计数（AI-assisted AAC 有效 6 篇；EMG-based Accessible HCI 去重 22 篇 + 2 份手册，其中 6 篇与 AI-AAC 共用）、本地 RQ 迭代 R0–R4 与本综述文献的对应关系，以及对照中发现的 3 条遗漏（Ramos-Murguialday 2015、Upper Limb Motor Impairment After Stroke 2015、Wobbrock 2011），见 [literature-rq-iteration-map.md](literature-rq-iteration-map.md)。核对请求已写入 [Codex 指令](../rmms/codex-lit-check-and-emg-data-sync.md)。
