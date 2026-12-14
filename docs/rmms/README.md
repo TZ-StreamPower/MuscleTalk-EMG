@@ -1,5 +1,7 @@
 # RMMS · EMG 接手入口
 
+[论文迭代档案](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project/tree/91d5810b608121ef7a7988f750166bd1ef3904f8/report) · [PAPER-001](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project/blob/91d5810b608121ef7a7988f750166bd1ef3904f8/report/06-handoff.md) · [最新论文 PR](https://github.com/TZ-StreamPower/EMG-MCI-AAC-RMMS-Individual-Project/pull/1)
+
 **[Claude 新会话 · 从这里开始](START-HERE.md)**
 
 先读 [AGENTS](../../AGENTS.md)、[范围](../../RESEARCH_SCOPE.md)、[预实验设计](../research/v0.2.0/README.md) 和 [数据规则](../DATA_GOVERNANCE.md)。本页不改变协议。课程当前只写参与者评估计划，不采集参与者数据。
