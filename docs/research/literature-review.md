@@ -29,7 +29,7 @@
 |C8|Caligari, M., Giardini, M. & Guenzi, M. (2022). Writing blindly in incomplete locked-in syndrome with a custom-made switch-operated voice-scanning communicator: a case report. *Brain Sci.* 12(11), 1523. doi:10.3390/brainsci12111523|W|单名不完全闭锁患者；机械杠杆单开关 + 纯听觉两级扫描（组 → 字母），笔记本运行；扫描间隔 1200 → 800 ms；两年随访仍使用，约 2 词/分钟，QUEST 2.0 评分|定制单开关扫描沟通器 + 长期使用|机械开关、笔记本、听觉扫描、单病例；无 EMG|扫描间隔调整与长期使用评价（QUEST）可作未来工作参考；听觉扫描对失语者理解负担大，本项目保留视觉 + 提示音|
 |C9|Control Bionics (Schorey, Ford, Wong). US 12,455,623 B2. *Multiple switching electromyography (EMG) assistive communications device.* 申请 2021-12-20（公开 2022-04-14）|W（USPTO 公报）|一个电极设备上设静息阈值与两级开关阈值；信号从静息升起再回落的一次事件，按幅度落入哪一区间输出第一或第二开关信号（或忽略超限）|“单通道多级幅度 → 多个开关”已有专利|本项目不使用幅度分级做两命令|**设计决定**：决策门 G1 只比较两种动作（张手 / 握拳）是否可分，不采用同一动作的幅度分级；并在论文中注明此先例|
 |C10|Control Bionics. US 11,853,478 B2. *Multi-modal switching controller for communication and control.* 2023-12-26 授权，优先权 2020-07-23|W（Justia）|控制器连接 EMG 等多种传感器、AAC 界面与受控设备；可选访问模式（含扫描）；检测有意信号后按模式解释|EMG + 扫描 + AAC 的控制器架构|本项目是单通道、单任务、开放实现，研究重点是完整性评估|引用为商业 / 专利现状，说明“EMG 驱动 AAC 扫描”属已知架构|
-|C7|Stepp Lab, Boston University & Madonna Rehabilitation Hospital (2017). sEMG-based switch design（开源项目页）|W|Arduino UNO + sEMG，患者特定阈值，输出等效机械开关的二值信号，开源 BOM 与校准说明|开源 sEMG AAC 开关|无评估数据；无终端|作为开源先例引用|
+|C7|Stepp Lab, Boston University & Madonna Rehabilitation Hospital (2017). sEMG-based switch design（开源项目页）|**Z**（Zotero 全文，§7）|Arduino UNO + sEMG，患者特定阈值，输出等效机械开关的二值信号，开源 BOM 与校准说明|开源 sEMG AAC 开关|无评估数据；无终端|作为开源先例引用|
 |C11|Cler, G. J., Nieto-Castañón, A., Guenther, F. H., Fager, S. K. & Stepp, C. E. (2016). Surface electromyographic control of a novel phonemic interface for speech synthesis. *Augment. Altern. Commun.* 32(2), 120–130. doi:10.3109/07434618.2016.1170205|**Z**（Zotero 全文摘要与引言）|残存面部肌肉 sEMG 控制二维光标，在屏幕音素界面上选目标合成语音；实验 1 为无运动障碍者 8 次训练，实验 2 为 1 名 AAC 使用者（格林-巴利综合征）2 次|sEMG 作为 AAC 输入；健康者训练 + 单个真实用户的两段式设计|连续光标、非单开关扫描；面部；无确认 / 取消与故障语义；非卒中|方法先例：说明“先在无障碍者中验证、再小样本迁移”是 AAC 期刊接受的路线；本项目 D005 只到第一段，须在局限中写明|
 
 **结论（截至 v2，v9 补 Zotero 全文核对）**：单通道 sEMG 开关接入 AAC（C1 已含有言语或语言障碍的卒中偏瘫参与者）、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C11）。截至检索 #25，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
@@ -46,9 +46,9 @@
 |M6|Eddy, E., Campbell, E., Bateman, S. & Scheme, E. On-demand myoelectric control using wake gestures to eliminate false activations during activities of daily living. arXiv:2402.10050|W|20 名成人；“唤醒手势”切换睡眠/输入态；日常活动中 >99.9% 无意输入被忽略|**误触评估方法**：在非任务活动中测误触；本项目的“静息/干扰块”借鉴此思路|
 |M7|Balasubramanian, S. et al. (2018). Is EMG a viable alternative to BCI for detecting movement intention in severe stroke? *IEEE Trans. Biomed. Eng.*|W（摘要页）|30 名重度慢性卒中，22 名（73%）在无法张手时仍有可检测的伸肌残余 EMG|**目标人群动机**：残余 EMG 存在于多数重度患者，但本研究不测患者|
 |M8|Meyers, E. C. et al. (2024). Decoding hand and wrist movement intention from chronic stroke survivors with hemiparesis using a user-friendly, wearable EMG-based neural interface. *J. NeuroEng. Rehabil.* 21, 7. doi:10.1186/s12984-023-01301-w|W|7 名卒中幸存者 + 7 名对照；高密度袖套；重度组 Rest vs Move 86.7%|**动机与对比**：二元“动/静”在重度组仍可达较高准确率，支持选择单开关而非多手势|
-|M9|López-Larraz, E. et al. (2025). Uncovering attempted movements of the paralyzed upper limb after stroke through EEG and EMG. *J. NeuroEng. Rehabil.* 22, 221.|v0.2.0 已列，待核|35 名慢性卒中；残余 EMG 可区分静息与尝试运动|同上|
+|M9|López-Larraz, E. et al. (2025). Uncovering attempted movements of the paralyzed upper limb after stroke through EEG and EMG. *J. NeuroEng. Rehabil.* 22, 221.|**Z**（Zotero 全文，§7）|35 名慢性卒中；残余 EMG 可区分静息与尝试运动|同上|
 |M10|Wobbrock, J. O. et al. (2011). Ability-based design. *ACM TACCESS* 3(3), 9.|v0.2.0 已列|能力导向设计|设计框架|
-|M11|Dietz, A., Wallace, S. E. & Weissling, K. (2020). Revisiting the role of AAC in aphasia rehabilitation. *Am. J. Speech-Lang. Pathol.*|v0.2.0 已列|AAC 在失语中的作用|人群背景|
+|M11|Dietz, A., Wallace, S. E. & Weissling, K. (2020). Revisiting the role of AAC in aphasia rehabilitation. *Am. J. Speech-Lang. Pathol.*|**Z**（Zotero 全文，§7）|AAC 在失语中的作用|人群背景|
 |M12|Lobo, M. A., Moeyaert, M., Baraldi Cunha, A. & Babik, I. (2017). Single-case design, analysis, and quality assessment for intervention research. *J. Neurol. Phys. Ther.* 41(3), 187–197. doi:10.1097/NPT.0000000000000187|W|单被试设计：每阶段 ≥ 5 个数据点、反转设计 ≥ 4 阶段、≥ 3 次复制、阶段顺序 / 起点随机化；按 SCRIBE 2016 报告|**n = 1 自测的设计框架**：S3 改为 A-B-A-B × 3 会话|
 |M13|Desjardins, A., Tomico, O., Lucero, A., Cecchinato, M. E. & Neustaedter, C. (2021). Introduction to the special issue on first-person methods in HCI. *ACM TOCHI* 28(6), 37. doi:10.1145/3492342；另见 Neustaedter & Sengers (2012)，Autobiographical design in HCI research: designing and learning through use-it-yourself, DIS '12, doi:10.1145/2317956.2318034（作者待核）|W / A|第一人称方法在 HCI 中的定位；严谨性来自记录、三角互证与透明写作|**为研究者自测提供 HCI 方法学定位**，同时要求写明立场与局限|
 
@@ -58,8 +58,8 @@
 |---|---|---|---|
 |B1|Vojtech, J. M., Cler, G. J. & Stepp, C. E. (2018). Prediction of optimal facial electromyographic sensor configurations for human-machine interface control. *IEEE TNSRE*. doi:10.1109/TNSRE.2018.2849202|W|18 名健康成人，面部 sEMG 光标控制，ITR 17.0 bits/min；顺序效应大于配置效应 → 本设计需平衡条件顺序|
 |B2|Pinheiro, C. G. Jr. et al. (2011). Alternative communication systems for people with severe motor disabilities: a survey. *Biomed. Eng. Online* 10, 31. doi:10.1186/1475-925X-10-31|W（部分）|EMG/EOG/EEG 替代沟通综述，可用于 2.2 节概述|
-|B3|Saponas, T. S. et al. (2008/2009). Demonstrating the feasibility of using forearm electromyography for muscle-computer interfaces (CHI 2008); Enabling always-available input with muscle-computer interfaces (UIST 2009).|A|MCI 术语来源；只在定义 MCI 时引用|
-|B4|Eddy, E., Campbell, E., Scheme, E. & Bateman, S. (2026). Open, accurate, and calibration-free muscle-computer interfaces. *CHI 2026*. doi:10.1145/3772318.3790689|v0.2.0 已列，待核|免校准 MCI；与本项目会话校准（H2）形成对照|
+|B3|Saponas, T. S. et al. (2008/2009). Demonstrating the feasibility of using forearm electromyography for muscle-computer interfaces (CHI 2008); Enabling always-available input with muscle-computer interfaces (UIST 2009).|**Z**（Zotero 全文，§7）|MCI 术语来源；只在定义 MCI 时引用|
+|B4|Eddy, E., Campbell, E., Scheme, E. & Bateman, S. (2026). Open, accurate, and calibration-free muscle-computer interfaces. *CHI 2026*. doi:10.1145/3772318.3790689|**Z**（Zotero 全文，§7）|免校准 MCI；与本项目会话校准（H2）形成对照|
 |B5|Kho, C. V. L. (2026). Pareto-optimal model selection for low-cost, single-lead EMG control in embedded systems. arXiv:2601.06516|W|AD8232 + ESP32 单导联，18 种模型；随机森林 74.25%、0.01 ms；作者本人 n = 1；非 AAC。**同为 ESP32 单通道 + n = 1 自测**，可作为“嵌入式单通道”与“自测”方法先例，也说明简单模型在 ESP32 上可行|
 |B6|Koester & Simpson; Simpson & Koester (1999). Adaptive one-switch row-column scanning. *IEEE Trans. Rehabil. Eng.*|A|自适应扫描速率；本设计固定扫描率，作为未来工作|
 |B7|Clarkson, K. et al. (2019, 稿件). 失语与认知障碍者的图示问卷可靠性|W|失语组 test-retest 多数题达中等以上一致性；只作“需要评估方式适配失语”的背景，**不能**用来说明 Yes/No 回答可靠性|
@@ -141,3 +141,39 @@
 1. C1 从“EMG 开关 AAC 可行性”升级为“**已在有言语或语言障碍的卒中偏瘫者中试过**”。论文不能把“首次面向卒中失语者的 EMG 开关 AAC”作为贡献；贡献表述保持 v2 以来的“沟通完整性评估 + 开放嵌入式终端 + 分层首差定位”。
 2. Judge 2025 的“阈值 + 持续时间 → 最短 50 ms 输出”与本设计的最短激活时间同构，作为设计依据引用。其“无法区分误触来自设备还是用户”支持本设计的干扰块和 A-B-A-B 结构：用结构化任务把两类来源分开。
 3. 新增 C11 Cler 2016，作为“sEMG 控制 AAC 界面 + 健康者训练 + 单个 AAC 用户”的方法先例。
+
+## 7. 核心文献全量核对（2026-12-14，第二轮）
+
+负责人指明：Zotero 中 *EMG-based Accessible HCI* 下 01–06 子分类与 *sEMG Handbook*（以及 *AI-assisted AAC* 分类）中的全部条目才是完整核心文献。本轮把这些条目的 PDF 全部只读复制到云端会话临时目录，提取前 2–3 页（摘要、方法概要）逐篇核对；Lee 2019、Judge 2025、Cler 2016、Jochumsen 2020 已在 §6 读过方法与结果节。PDF 与文本不进仓库。
+
+覆盖：25 个题录条目，去掉 3 组重复后 22 篇，加 Stepp Lab 手册 2 份（英文原版；中英对照版未读）。全部可读，无缺失附件。
+
+|条目|核对到|原文要点（据 PDF）|本项目怎么用|
+|---|---|---|---|
+|Anemaat 2024 BMJ Open|摘要|经验共设计第一阶段：32 名失语者（轻 56%、中 31%、重 13%）与 30 名重要他人，23 个焦点组 + 13 次访谈；负面经历多与和医护的沟通有关；失语者优先“沟通可及的教育与信息”|Introduction 动机：沟通可及性是失语者自己排在前面的需求|
+|Dietz 2020 AJSLP|摘要（Viewpoint）|观点文章：AAC 在失语康复中可同时作为参与工具与促进语言重组的手段|人群背景；注意是 Viewpoint，不是实证|
+|Simmons-Mackie 2016 APMR|摘要|系统综述 25 篇，加上 2010 版共 56 项研究都报告伙伴训练有正面结果；建议对慢性失语进行伙伴训练|只在“沟通伙伴在场”的局限或未来工作中一句带过|
+|Bailey 2026 Aphasiology|摘要|Aphasia-GPT：接收失语者口语输入，给出候选完整句；3 名中度失语者先导，定性；适合非流利型、音位错误少的人|D004：LLM 扩展的未来工作依据；本项目用户输入通道不是口语，说明二者互补|
+|Al-Tamimi 2026 JMIR|摘要|R-SPEAK：Double Diamond 三阶段共设计；8 个 LLM 解读 AphasiaBank 语句，Mixtral 8x7B 最好；4 名失语者 + 1 名照护者评估原型并填 SUS；再评 12 个轻量 LLM|同上；其“共设计 + SUS”可作为未来有患者参与时的评估模板|
+|Guo 2025 CHI EA|摘要|便携卒中偏瘫康复系统：动作捕捉 + EMG + 振动 / 电刺激反馈，比较患侧与健侧 EMG 量化康复进展，配手机 App|备选：便携 EMG + 卒中的 HCI 先例；目的为康复评估而非沟通|
+|López-Larraz 2025 JNER|摘要|35 名重度上肢瘫痪的慢性卒中患者，区分静息与尝试运动；EEG 与残余 EMG 互补；**EMG 解码准确率与损伤程度相关**（EEG 不相关）|v0.2.0 [3]。须注意与 Jochumsen 2020“无关联”的结论并列表述：两者人群严重度与任务不同|
+|Jochumsen 2020 Sensors|摘要 + 方法（§6）|见 §6|支撑“卒中前臂残余 EMG 可用且跨日稳定”|
+|Meilink 2008 Clin Rehabil|摘要|系统综述 8 项 RCT、157 名患者，EMG 触发神经肌肉电刺激（伸腕伸指）对手功能的影响|“考虑过 FES 后排除”的依据（阶段 C）|
+|Wilson 2016 Neurorehabil Neural Repair|摘要|122 名 6 个月内卒中者，循环 NMES / EMG 触发 NMES / 感觉刺激三组；三组都改善，组间无差异，改善可能来自自然恢复|同上；也提醒“改善”需有对照，本设计以 A-B-A-B 对照|
+|Simão 2019 IEEE Access|摘要|EMG 模式识别综述：采集、滤波、特征提取、分类与应用；指出现有系统常被用户弃用|方法章引用 sEMG 处理链术语；“弃用”支持本项目关注可用性与误触|
+|Eddy 2026 CHI|摘要|用 612 人 Myo 公开数据训练免校准模型，开源；1D 光标平均获取 1.1 s，5 类离散手势错误率 2%、响应 1.0 s|B4：对照“免校准”与本项目“每会话校准”（H2）；其 1.0 s 响应时间可作为 T_scan 设置的外部参照|
+|Saponas 2008 CHI|摘要|10 个传感器绕前臂上部，区分手指按压位置与力度、五指敲击与抬起；提出 muCI|B3：MCI 术语来源|
+|Saponas 2009 UIST|摘要|基于抓握分类学的手势集，实时分类，双手范式，手忙时也可输入|B3：同上|
+|Amma 2015 CHI|摘要|192 电极高密度 EMG，5 人 25 次会话，27 种手势，朴素贝叶斯，会话内 90%；跨会话因电极移位从 59% 降，补偿后 75%|**电极移位导致跨会话下降**支撑本设计“每会话重新校准 + 记录电极位置照片编号”|
+|Wei 2019 Pattern Recognit Lett|摘要|多流 CNN 识别 sEMG 手势|对照：说明不采用深度学习（EMG AGENTS 禁止）|
+|CTRL-labs / Kaifosh et al.|首页|Zotero 记为 2024 bioRxiv 预印本，但**附件 PDF 是 Nature 2025 正式版**（Kaifosh, Reardon & CTRL-labs at Reality Labs, *Nature*, doi:10.1038/s41586-025-09255-w）；通用 sEMG 腕带，跨人泛化：连续导航 0.66 次/秒、离散手势 0.88 次/秒、手写 20.9 词/分钟|对照（高端上限）；**引用时用 Nature 2025 正式版**|
+|Zhao 2026 DexEMG arXiv|摘要|sEMG + 动捕手套训练 EMG2Pose，连续预测手部姿态并遥操作灵巧手|对照，不引用或一句带过|
+|Li 2018 Front Physiol|首页|偏瘫步态综述（下肢）|不引用。**该条目下另挂了一份 Lee 2019 的 PDF（附件 DGDFDCLJ）**，疑似挂错，建议负责人移回 Lee 2019 条目|
+|Stepp Lab 校准手册 v1.0|全文|面向“无法按机械开关但保留残余肌肉控制”的患者；选肌群（前臂长平行纤维优先；痉挛性不自主运动者可能不适用）；皮肤清洁；红蓝电极沿肌纤维、黑色接骨性突起；**每次使用前重新校准**：从最高灵敏度 18 级起，最大收缩直到 6 灯全亮，**使用时达到前 3 灯即算一次点击**；故障表现：无 LED、痉挛式点击、节律性点击、持续全亮；电缆晃动与医院电噪声会引入噪声|C7：设计 §S3 校准步骤增加 MVC 参照（v10）；故障表现与本项目故障注入对应（节律性点击 ≈ 重复事件，持续全亮 ≈ 持续保持）|
+|Stepp Lab 组装手册 v1.0|目录与部件|Arduino UNO + Backyard Brains Muscle SpikerShield，继电器经 3.5 mm 插孔接 AAC 设备；9 V 电池约 2 小时|C7：开源硬件先例；“继电器 → 3.5 mm 开关口”是传统 AAC 开关接口，本项目用串口 / BLE 事件替代，需说明原因（要传 REST、心跳与置信度）|
+
+**第二轮结论**：
+
+1. 全部核心文献中，与本项目“EMG 开关驱动 AAC”直接重叠的仍只有 Lee 2019、Judge 2025、Cler 2016 与 Stepp Lab 手册；没有一篇评估确认 / 取消、误发声或断连后的旧答案。新颖性边界（§1 结论）不变。
+2. 两处要在论文中小心表述：López-Larraz（EMG 准确率与损伤相关）与 Jochumsen（无关联）结论不同；CTRL-labs 应引用 Nature 2025 正式版。
+3. Zotero 整理建议（Claude 不改库，按 literature-management-agent 的规则须负责人批准）：合并 3 组重复；把 Li 2018 下的 Lee 2019 PDF 移回；补录 Wobbrock 2011、Garcia-Conde 2016、Iqbal 2024、Control Bionics 专利、Candrea 2024。

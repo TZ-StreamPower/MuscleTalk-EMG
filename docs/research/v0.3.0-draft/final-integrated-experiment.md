@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v9，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v10，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -122,7 +122,7 @@ MT-002 至 MT-008 的事件脚本与预期已写成 [synthetic/](synthetic/) 下
 
 1. 记录：日期、会话号、起始条件、路径（V2/V3）、固件与软件 SHA、电极位置照片编号（本地）、姿势、静音状态、T_scan 与阈值参数。
 2. 皮肤准备、贴电极、Shield 电池供电（佩戴时不接 USB）。
-3. 校准：静息 5 × 3 s、低用力激活 5 × 3 s，交替，提示音引导。计算 θ（不使用后续测试数据）。
+3. 校准：静息 5 × 3 s、低用力激活 5 × 3 s，交替，提示音引导。计算 θ（不使用后续测试数据）。另做 1 次 3 s 最大自主收缩（MVC）作为刻度参照，报告 θ 占 MVC 包络的百分比，但不用 MVC 决定 θ。依据 Stepp Lab 校准手册（C7，Zotero 全文核对）：它每次使用前重新校准，先以最大收缩定灵敏度，使用时只需达到约一半刻度（6 灯亮 3 灯）即算一次点击；本设计保留“每次会话重新校准”，但以低用力激活定阈值，避免把最大用力当作日常输入（v10）。
 4. 四个阶段，每阶段约 8 分钟：
    - 10 次提示式 Yes / No（5 / 5，随机，同一答案不连续超过 3 次）；提示由电脑屏幕显示，CoreS3 不显示答案。
    - CONFIRM 阶段另加 2 次“改主意”：提示“选 Yes，然后取消，再选 No”（或相反）。

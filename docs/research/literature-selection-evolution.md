@@ -47,9 +47,9 @@
 
 |#|问题|谁能回答|
 |---|---|---|
-|1|11-24 的文献 agent 是谁（Codex 还是其他工具）？它按什么规则建了 01–06 分类、选了哪些“核心参考”？|Codex / 负责人|
+|1|11-24 的文献 agent 很可能是 literature-management-agent（其原始 CLI 会生成“带理由的分类提案”并在写入前备份库；仓库 README）。请 Codex 确认，并说明它按什么规则建了 01–06 分类、选了哪些“核心参考”？|Codex / 负责人|
 |2|阶段 A 的 6 条 AI-AAC 文献当时读到什么程度，为什么最后只留 Dietz？|负责人 / Codex|
 |3|Wobbrock 2011（能力导向设计）在 v0.2.0 中引用，但 Zotero 中没有条目|负责人补入库|
 |4|Garcia-Conde 2016、Iqbal 2024、Control Bionics 专利、Candrea 2024 等 12-14 新增的相近工作尚未入库|负责人决定是否入库|
-|5|负责人 review 过的 Codex literature review list 在哪个文件 / 分支？本仓与 AAC 仓均未找到|Codex|
+|5|负责人 review 过的 literature review list 在哪里？[literature-management-agent](https://github.com/TZ-StreamPower/literature-management-agent) 是负责人为整理 Zotero 而建的工具，它把复核过的分类决定、证据摘录与综述矩阵存在本机被 Git 忽略的 `workspace/research-workspace/`，仓库里没有。若要用作选文理由的一手证据，需负责人授权读取该本机目录（只读）|负责人 / Codex|
 |6|Zotero 中有重复条目：Dietz 2020（10 / 14）、CTRL-labs 2024（36 / 37）、Judge 2025（29 / 73）|负责人合并（Claude 不改库）|
