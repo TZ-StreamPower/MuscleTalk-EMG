@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v4，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v5，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -122,7 +122,8 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 4. 块 A（DIRECT 或 CONFIRM，按会话平衡）：
    - 20 次提示式 Yes / No（10 / 10，随机，同一答案不连续超过 3 次）；提示由电脑屏幕显示，CoreS3 不显示答案。
    - CONFIRM 块另加 4 次“改主意”：提示“选 Yes，然后取消，再选 No”。
-   - 3 分钟“无意图块”：扫描运行，研究者手臂放松，朗读一段文字或看视频（不做提示），测误触。
+   - 3 分钟“无意图块”：扫描运行，研究者手臂放松，朗读一段文字或看视频（不做提示），测自发误触。
+   - 2 分钟“干扰块”：电脑在随机时刻（约每 20 s 一次，共 6 次）提示一个**非沟通动作**：调整坐姿、用佩戴侧手臂拿起水杯、咳嗽、另一只手打字 5 s、转头说话、轻敲桌面。每次动作都不应产生回答。这是让 H5 可检验的关键：若只靠自发误触，两种策略的非意图发声很可能都为 0，比较没有信息量（参照 M6 在日常活动中测误触的做法）。
    - 1 次随机断连（断开 Shield 电源 5 s 后恢复）。
 5. 休息 ≥ 5 分钟，记录主观疲劳（0–10）。
 6. 块 B（另一策略），同上。
@@ -166,7 +167,7 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 1. 逐会话报告，不合并成总体推断；比例给出 Wilson 95% 区间并说明它只描述本人试次内的精度。
 2. H2：固定阈值（pilot 冻结值）与会话校准阈值在**同一批**正式试次上比较，按试次划分，不从测试段重选阈值。
 3. H5：同一会话内 DIRECT vs CONFIRM 的差值（非意图发声数、每个正确回答的时间、click load），报告三次会话的各自差值与方向是否一致。
-4. H4：任何一次违规都判定 H4 不成立，并按 6.1 日志定位首个出错层（分类 → 传输 → 仲裁 → 焦点 → 确认 → 播放）。
+4. H4：任何一次违规都判定 H4 不成立，并按 6.1 日志定位首个出错层（分类 → 传输 → 仲裁 → 焦点 → 确认 → 播放）。0 次违规时不能说“发生率为 0”，按“三法则”报告 95% 上界 ≈ 3/N（例如 CONFIRM 下 N = 72 次回答机会 + 18 次干扰动作 + 3 次断连时，上界约 3.3%）。
 5. H6：一致率必须为 100%；否则报告首个差异的轨迹、步骤、层和修复提交。
 6. 失败与跳过（会话中止、电极脱落、静音未关）如实列出，不删除。
 
@@ -222,7 +223,14 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 |12-19–20|分析、图表、写 Evaluation Plan 与 Discussion|
 |12-21|视频、终检、提交|
 
-若时间不足：保留 S0（H4、H6 合成部分）与 S2 pilot，S3 缩为 1–2 次会话并在论文中写成 Evaluation Plan 的执行情况与未完成项。
+若时间不足，按下表降级，论文中如实写明所用级别：
+
+|情况|降级方案|对假设的影响|
+|---|---|---|
+|AAC-002 固件改动（研究任务页、默认 Cancel、F2/F7）12-17 前未完成|正式实验用现有固件的 Quick Talk 页 + 显式确认（默认焦点 Speak），F1/F2/F7 作为已知缺陷记录；H4 的合成部分用 Web 引擎证明修复前后的差异|H5 的 CONFIRM 条件变为“默认 Speak”，需在论文中说明|
+|Shield 端识别（V3）未开放|V2：Python 门控 + USB 串口|无；只影响系统形态描述|
+|BLE 包络链路不稳定（S1 不通过）|有线 MyoWare → 电脑 ADC（不佩戴时充电 / 编程规则不变），仅用于 RQ1；RQ2 用合成事件|RQ2 自测部分取消，H4/H6 仅合成|
+|自测会话不足 3 次|报告已完成会话，其余写入 Evaluation Plan 的未来执行|H1–H3、H5 证据变弱，只做描述|
 
 ## 13. 待负责人决定
 
@@ -276,3 +284,25 @@ flowchart LR
 ```
 
 图注要点：实线为 V2 / V3 两条路径；虚线为故障处理；每层下方在论文图中标注“已实现 / 仿真 / 计划”。
+
+---
+
+## 附录 C · F7 的证据（SYNTHETIC，2026-12-14）
+
+**引擎回放（真实运行，Web 引擎，基线 10e104c）**：binary-autoscan，REST → SWITCH 选中 `l3-qt-yes`（待确认，焦点在 Speak）→ 断连 → 重连 → REST → SWITCH。结果：重连后 `pendingConfirm` 仍为 `l3-qt-yes`，随后 `speechEventSeq` = 1，说出的是断连前的 “Yes”。即断连前的旧答案在重连后被一次激活确认。
+
+**固件（静态推断，未运行）**：`aac_state_machine.cpp` 第 234–236 行的 `setPausedDisconnected` 只改暂停标志和状态文字，不清除 `confirmPending_`，预计行为相同，需在 CoreS3 上复测。
+
+**复现**：把下面的探针放入 MuscleTalk-AAC `web/tests/_mt005.test.ts` 后运行 `npx vitest run tests/_mt005.test.ts`，运行后删除（脚本只读，不改源码）。
+
+```ts
+// SYNTHETIC-MT-005 probe (engine level)
+let a = aacReducer(createInitialAacState(), { type: 'JUMP_QUICK_TALK' }, ctx);
+let arb = createInitialArbiterState(true, true);
+send(1,'REST',0.95,0); send(2,'SWITCH',0.9,600);          // pending: l3-qt-yes
+arb = setArbiterConnection(arb,false,profile); a = aacReducer(a,{type:'SET_CONNECTION',connected:false},ctx);
+arb = setArbiterConnection(arb,true,profile);  a = aacReducer(a,{type:'SET_CONNECTION',connected:true},ctx);
+send(1,'REST',0.95,5000); send(2,'SWITCH',0.9,5600);       // -> speechEventSeq 1, spoken l3-qt-yes
+```
+
+这条证据把 v0.2.0 表中“Link lost / stale packet → Invalidate old answer”从设计意图变成了可检验的缺陷，是 H4 与合同 v0.3 “断连清除待确认”一条的直接依据。
