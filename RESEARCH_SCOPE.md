@@ -4,6 +4,16 @@
 
 The current research design is [docs/research/v0.2.0/README.md](docs/research/v0.2.0/README.md). Its documents and diagrams are a pre-pilot reference: they describe the proposed design and protocol, not validated hardware, experimental findings, or a completed ethics review. Preserve prior versions as historical records. Where older repository text conflicts with v0.2.0, use this scope and the v0.2.0 reference for current work; do not silently broaden or reinterpret the research.
 
+## Owner decisions, 14 December 2026
+
+Recorded in `iterations/decision_log.csv` (D003–D005). They clarify, and do not replace, the v0.2.0 protocol below.
+
+- **D003 — Research questions.** The paper uses two research questions. The experimental question and H1–H3 below remain the technical checks for RQ1.
+  - **RQ1:** How reliably can single-channel surface electromyography (sEMG) translate limited voluntary muscle activation into binary interaction commands for accessible human–computer interaction? *(this repository)*
+  - **RQ2:** How can a low-cost, portable ESP32-based AAC system be designed and iteratively developed to support basic communication tasks through minimal-input interaction? *(MuscleTalk-AAC)*
+- **D004 — LLM extension.** The paper's contribution is a complete and efficient basic AAC system driven by minimal input. The L4/LLM features in MuscleTalk-AAC are an exploratory extension, reported under limitations and future work, not as a research result. The exclusion of deep learning for signal recognition is unchanged.
+- **D005 — Human testing.** Only researcher self-testing (n = 1). No stroke survivors or other participants take part in any experiment. All recordings come from the researcher and remain Restricted data under `docs/DATA_GOVERNANCE.md`. The self-testing limitation below still applies.
+
 ## Context and research question
 
 The intended context is adults with chronic post-stroke aphasia and co-occurring upper-limb motor impairment. This is a technical feasibility study of access to a minimal binary AAC output, not rehabilitation treatment, clinical validation, or language generation.
