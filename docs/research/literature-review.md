@@ -24,11 +24,12 @@
 |C2|Judge, S. (2025). Exploring electromyography for assistive technology: feasibility, usability and performance of a dry sensor EMG switch. *Disabil. Rehabil. Assist. Technol.* 20(7), 2315–2326. doi:10.1080/17483107.2025.2501746|W（开放全文）|16 人招募（MND、CP、DMD、脑干卒中等），emego 干电极开关，Scanning Wizard 反应时测试；EMG 对 5/8 人更快（最快均值 483 ms）；误触在所有情况下不优于传统开关；设置复杂、需反复调阈值|EMG 开关用于扫描式访问，报告反应时与误触|它用通用扫描软件做开关测试，不评估完整沟通任务；不涉及确认/取消与断连|采用其指标（反应时、误触、每次按压次数）；把“阈值漂移/重复校准”作为显式测量项；反应时规划区间 500–1500 ms 用于设定扫描周期|
 |C3|Control Bionics (Schorey, Ford, Wong). WO2019099831A1 / US11284844B2. *EMG assistive communications device with context-sensitive user interface.* 优先权 2017-11-16|W（专利页）|NeuroNode：可穿戴 EMG，蓝牙/Wi-Fi；静息阈值与开关阈值随趋势调整；信号须先低于静息水平再升至开关阈值才触发；“ignore repeat”；自动/单开关扫描；情境感知沟通面板|**静息后再触发（rest re-arm）已有专利先例**；无线 EMG + AAC 扫描已商业化|本项目不能把 rest re-arm 或 EMG→AAC 扫描当作新贡献|**v1 → v2 的关键修订**：新颖性改为“沟通完整性评估 + 开放低成本嵌入式终端 + 分层首差定位”，见迭代记录|
 |C4|Andreasen, D. (2005). EMG single switch activation algorithms and methods. RESNA 28th Annual Conference.|W|陷波、整流、积分、阈值；Minimum On Time、Tailbite（释放后锁定）、报警延时；3 名 ALS 用户 4–8 个月 beta 使用，其中 2 人用于语音生成设备；无定量指标|去抖与释放后锁定是 EMG 开关的经典做法|无定量评估|不应期与最短激活时间沿用该先例，引用为设计依据而非创新|
-|C5|Iqbal, A. et al. (2024). MyoWare-based muscle switch for control, therapy, and communication in individuals with physical disabilities. *The Sciencetech* 5(1), 15–28.|A（摘要页）|MyoWare + Arduino + 蓝牙，接 Grid 3 做沟通、环境控制、游戏化治疗；页面未见参与者与指标|同为 MyoWare 低成本开关 + AAC|依赖电脑上的 Grid 3；无可见评估数据|说明“MyoWare + 蓝牙 + AAC”本身不新；需读全文确认是否有评估|
-|C6|Garcia-Conde, B. & James, C. J. (2016). On the development of a low-cost EMG switch for communication using minimal muscle contractions. *EMBC 2016*, 1668–1671.|A（题录）|低成本 EMG 开关，最小肌肉收缩用于沟通|“最小收缩 + 低成本 + 沟通”与本项目动机重合|摘要未取到|**必须读全文**（Zotero/IEEE），确认其评估方式；放入 Codex 需求|
+|C5|Iqbal, A. et al. (2024). MyoWare-based muscle switch for control, therapy, and communication in individuals with physical disabilities. *The Sciencetech* 5(1), 15–28；前身预印本 Iqbal, A. (2021). A wearable low-cost muscle activated switch for wireless control for the physically challenged patients. Research Square. doi:10.21203/rs.3.rs-1146360/v1|W（全文页面 + 预印本）|MyoWare + Arduino Pro Mini + BlueSMiRF（HID 鼠标），接笔记本上的 Grid 3：第 1 次收缩开始纵向扫描、第 2 次横向、第 3 次执行；另有环境控制与游戏化治疗。**无参与者、无定量结果、无独立确认步骤**|MyoWare 低成本开关 + 蓝牙 + AAC 扫描|依赖电脑上的 Grid 3；无评估；无确认/取消；本项目有事件级与沟通级评估|“MyoWare + 蓝牙 + AAC”本身不新，论文须明确引用；其列出的局限（电极位置、疲劳、干扰、连接）作为本项目威胁清单|
+|C6|Garcia-Conde, B. & James, C. J. (2016). On the development of a low-cost EMG switch for communication using minimal muscle contractions. *EMBC 2016*, 1668–1671. doi:10.1109/EMBC.2016.7591035|W（摘要）|低成本、便携 EMG 开关，检测眉部微小残余收缩，转成二值 Yes/No 信号，面向重度残障 / 闭锁综合征；19 名健康志愿者初步测试，约 87% 准确率；摘要未述算法|**“最小收缩 → 二值 Yes/No + 健康志愿者测试”与本项目高度重合**|只报告开关准确率；无 AAC 终端、无确认/取消、无断连与误发声评估；面部而非前臂|论文中必须引用并对比；它支持“健康志愿者可做技术可行性”的写法；本项目以沟通完整性区分|
+|C8|Caligari, M., Giardini, M. & Guenzi, M. (2022). Writing blindly in incomplete locked-in syndrome with a custom-made switch-operated voice-scanning communicator: a case report. *Brain Sci.* 12(11), 1523. doi:10.3390/brainsci12111523|W|单名不完全闭锁患者；机械杠杆单开关 + 纯听觉两级扫描（组 → 字母），笔记本运行；扫描间隔 1200 → 800 ms；两年随访仍使用，约 2 词/分钟，QUEST 2.0 评分|定制单开关扫描沟通器 + 长期使用|机械开关、笔记本、听觉扫描、单病例；无 EMG|扫描间隔调整与长期使用评价（QUEST）可作未来工作参考；听觉扫描对失语者理解负担大，本项目保留视觉 + 提示音|
 |C7|Stepp Lab, Boston University & Madonna Rehabilitation Hospital (2017). sEMG-based switch design（开源项目页）|W|Arduino UNO + sEMG，患者特定阈值，输出等效机械开关的二值信号，开源 BOM 与校准说明|开源 sEMG AAC 开关|无评估数据；无终端|作为开源先例引用|
 
-**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
+**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。截至检索 #16，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
 
 ## 2. 可用参考（方法与指标）
 
@@ -57,6 +58,7 @@
 |B5|Kho, C. V. L. (2026). Pareto-optimal model selection for low-cost, single-lead EMG control in embedded systems. arXiv:2601.06516|W|AD8232 + ESP32 单导联，18 种模型；随机森林 74.25%、0.01 ms；作者本人 n = 1；非 AAC。**同为 ESP32 单通道 + n = 1 自测**，可作为“嵌入式单通道”与“自测”方法先例，也说明简单模型在 ESP32 上可行|
 |B6|Koester & Simpson; Simpson & Koester (1999). Adaptive one-switch row-column scanning. *IEEE Trans. Rehabil. Eng.*|A|自适应扫描速率；本设计固定扫描率，作为未来工作|
 |B7|Clarkson, K. et al. (2019, 稿件). 失语与认知障碍者的图示问卷可靠性|W|失语组 test-retest 多数题达中等以上一致性；只作“需要评估方式适配失语”的背景，**不能**用来说明 Yes/No 回答可靠性|
+|B8|Russo, M. J., Prodan, V. et al. (2017). High-technology augmentative communication for adults with post-stroke aphasia: a systematic review. *Expert Rev. Med. Devices* 14(5), 355–370.|W（ASHA 证据图摘要）|30 项研究；未能确定改善功能沟通的最佳 AAC 干预模式；摘要未涉及运动/开关访问 → 需读全文确认“失语 AAC 研究很少讨论运动访问”这一缺口是否成立|
 
 ## 4. 检索过程记录（2026-12-14）
 
@@ -77,6 +79,9 @@
 |11|M5Stack AAC communication device disability|无学术命中|未见 CoreS3 / M5Stack 作为 AAC 终端的已发表研究|
 |12|EMG driven communication board microcontroller standalone|零散工程类文章|未见同时报告沟通完整性指标的研究|
 |13|Midas touch unintended activation rest rearming|Eddy et al. wake gestures|采用“非任务时段误触”测量（M6）|
+|14|Garcia-Conde James 2016（IEEE / Infona 摘要）|C6 摘要|**眉部 EMG → Yes/No，19 名健康志愿者，约 87%**：与“二值沟通 + 健康人测试”重合；新颖性仍成立于完整性评估与终端，但论文须正面对比|
+|15|Lee 2019 necklace switch participants|Caligari 2022；Russo 2017|新增 C8（定制单开关扫描沟通器）与 B8（失语 AAC 系统综述）|
+|16|Iqbal 2021 Research Square 预印本、2024 全文页|C5 细节|确认 C5 无参与者、无定量结果、无确认步骤|
 
 ## 5. 关于“确保没有人做过”
 

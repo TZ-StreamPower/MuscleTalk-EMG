@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v2，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v3，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -18,7 +18,7 @@
 
 ## 2. 新颖性声明（v2，已按文献修订）
 
-v1 曾把“静息后再触发 + 显式确认 + 断连安全”当作技术新点。检索发现 Control Bionics 专利（C3）已描述静息阈值再触发与单开关扫描，Andreasen 2005（C4）已有释放后锁定，Lee 2019（C1）与 Iqbal 2024（C5）已把 sEMG / MyoWare 开关经蓝牙接入 AAC。因此 v2 不主张任何单项技术新颖，改为以下**组合与评估方式**：
+v1 曾把“静息后再触发 + 显式确认 + 断连安全”当作技术新点。检索发现 Control Bionics 专利（C3）已描述静息阈值再触发与单开关扫描，Andreasen 2005（C4）已有释放后锁定，Lee 2019（C1）与 Iqbal 2024（C5）已把 sEMG / MyoWare 开关经蓝牙接入 AAC，Garcia-Conde & James 2016（C6）已用最小收缩 EMG 开关产生 Yes/No 并在 19 名健康志愿者上测试。因此 v2 不主张任何单项技术新颖，改为以下**组合与评估方式**：
 
 1. **评估对象**：以沟通完整性为主要结局，即未确认发声、取消后发声、断连后旧答案执行、重复发声，而不仅是开关的反应时或分类准确率（C1、C2 主要报告可行性、反应时与误触）。
 2. **系统形态**：开放、低成本、无电脑/平板依赖的独立嵌入式终端（CoreS3），离线双语输出；先前工作依赖智能设备或电脑上的 AAC（C1、C5）。
@@ -66,7 +66,7 @@ T_on、T_rest、θ 的 k 值在 pilot 中确定并冻结（候选：T_on 150 ms�
 |要素|设计|依据|
 |---|---|---|
 |目标|两个目标 `Yes` / `No`，加一个 `Pause`（暂停扫描，用于主动休息）|二元任务；暂停是自主权|
-|扫描|自动单开关扫描，焦点循环 Yes → No → Pause；周期 T_scan = 中位激活反应时 / 0.65，取值限制在 1000–3000 ms，pilot 后冻结|Koester & Simpson 0.65 规则（M2）；Judge 2025 的 500–1500 ms 反应时区间（C2）|
+|扫描|自动单开关扫描，焦点循环 Yes → No → Pause；周期 T_scan 由 pilot 测得的中位激活反应时按 Scanning Wizard 的“0.65 规则”推算（**公式方向待核原文**，暂用 T_scan = RT_med / 0.65），取值限制在 1000–3000 ms，pilot 后冻结|Koester & Simpson（M2）；Judge 2025 的 500–1500 ms 反应时区间（C2）；Caligari 2022 把扫描间隔从 1200 ms 调到 800 ms（C8）|
 |选择|焦点所在目标被选中，进入确认页，**不发声**|AAC-001 已验证|
 |确认策略（自变量）|**DIRECT**：选中即发声。**CONFIRM**：确认页 `Speak` / `Cancel` 两项，**默认焦点在 `Cancel`**，扫描到 `Speak` 时激活才发声|F1：当前默认焦点在 Speak，误触可直接发声；默认 Cancel 让无动作的结果是“不说话”|
 |取消|CONFIRM 下扫描到 Cancel 时激活，或确认页超时（2 个扫描周期）自动取消|超时取消 = 不替用户作答|
@@ -233,3 +233,17 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 |D-c|v0.3 合同：边沿式激活、已证实静息、REST 置信度门槛、断连清除待确认|采纳|
 |D-d|开放 EMG 固件或 V2 Python 门控实现阶段|先开放 V2（Python），V3 视时间|
 |D-e|无意图块的活动内容（朗读 / 看视频 / 交谈）|朗读 + 看视频各半|
+
+---
+
+## 附录 A · 论文 Evaluation Plan 英文草稿（约 480 词，对应 06-paper 第 4 节预算）
+
+> Draft for the ACM article. Numbers in brackets are frozen after the pilot. Citations refer to keys in literature-review.md and must be verified in Zotero before submission.
+
+**4.1 Ethics and scope (≈80 words).** All human testing is researcher self-testing (n = 1); no stroke survivors or other participants take part. The researcher uses low-effort or deliberately incomplete hand movements, a functional approximation of selected motor-access constraints, not a simulation of stroke or aphasia. Raw recordings stay on local encrypted storage. Results can establish engineering feasibility under the tested conditions only; they cannot support claims about target users, intent decoding or clinical benefit.
+
+**4.2 RQ1: from muscle activity to switch events (≈170 words).** One MyoWare 2.0 channel (envelope output) is recorded over the forearm. After a pilot that fixes the electrode site, threshold multiplier, minimum activation time and verified-rest duration, three sessions each start with a short calibration (5 × 3 s rest and activation). H1 asks whether activation and rest envelopes separate; H2 compares a fixed threshold with the session-calibrated threshold on the same held-out trials, reporting balanced accuracy per session. Because accuracy alone does not reflect switch use [C2, M1], we also report event-level measures: false activations per minute during a three-minute no-intent block (reading or watching a video with the arm at rest) [M6], missed activations within the prompt timeout, and response time from prompt to accepted event. Two-gesture mapping is retained only if the pilot shows reliable separation (decision gate G1); otherwise one activation drives automatic scanning.
+
+**4.3 RQ2: communication integrity on the embedded terminal (≈170 words).** The CoreS3 runs a fixed bilingual Yes / No / Pause page with single-switch automatic scanning; the scan period is derived from pilot response times [M2]. Each session contains two counterbalanced blocks: DIRECT (selection speaks immediately) and CONFIRM (selection opens Speak / Cancel with focus defaulting to Cancel). Each block has 20 randomised prompts, and CONFIRM adds four change-of-mind prompts. One link loss is injected per block. H3 tests whether CONFIRM reaches [90%] task success, counting time-outs and errors in the denominator. H4 states that no unconfirmed, post-cancel, stale or duplicate utterance occurs. H5 estimates what confirmation costs: time and activations per correct answer against unintended utterances prevented. Utterance requests and actual playback are logged separately.
+
+**4.4 End-to-end verification (≈60 words).** Before human testing, eight SYNTHETIC traces with injected faults (holds, jitter, duplicate or missing confidence, low-quality rest, link loss) are replayed through the Python reference, the web engine and the CoreS3 firmware. H6 requires identical event-level decisions; any mismatch is reported by the first layer at which the implementations diverge.
