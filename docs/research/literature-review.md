@@ -31,7 +31,7 @@
 |C10|Control Bionics. US 11,853,478 B2. *Multi-modal switching controller for communication and control.* 2023-12-26 授权，优先权 2020-07-23|W（Justia）|控制器连接 EMG 等多种传感器、AAC 界面与受控设备；可选访问模式（含扫描）；检测有意信号后按模式解释|EMG + 扫描 + AAC 的控制器架构|本项目是单通道、单任务、开放实现，研究重点是完整性评估|引用为商业 / 专利现状，说明“EMG 驱动 AAC 扫描”属已知架构|
 |C7|Stepp Lab, Boston University & Madonna Rehabilitation Hospital (2017). sEMG-based switch design（开源项目页）|W|Arduino UNO + sEMG，患者特定阈值，输出等效机械开关的二值信号，开源 BOM 与校准说明|开源 sEMG AAC 开关|无评估数据；无终端|作为开源先例引用|
 
-**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。截至检索 #20，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
+**结论（截至 v2）**：单通道 sEMG 开关接入 AAC、蓝牙传输、患者特定阈值、去抖、释放后锁定、静息后再触发、单开关扫描都**已有先例**（C1–C7）。截至检索 #22，在已检索范围内，**没有找到**同时满足以下条件的已发表工作：(a) 独立嵌入式 AAC 终端（无电脑/平板）；(b) 以“未确认发声、取消后发声、断连后旧答案、重复发声”为主要结局的沟通完整性评估；(c) 用故障注入的合成回放在 Python / Web / 嵌入式三处逐事件比对并定位首个差异；(d) 双语离线输出。这是“未检索到”，不是“没有人做过”的证明，见第 5 节。
 
 ## 2. 可用参考（方法与指标）
 
@@ -48,6 +48,8 @@
 |M9|López-Larraz, E. et al. (2025). Uncovering attempted movements of the paralyzed upper limb after stroke through EEG and EMG. *J. NeuroEng. Rehabil.* 22, 221.|v0.2.0 已列，待核|35 名慢性卒中；残余 EMG 可区分静息与尝试运动|同上|
 |M10|Wobbrock, J. O. et al. (2011). Ability-based design. *ACM TACCESS* 3(3), 9.|v0.2.0 已列|能力导向设计|设计框架|
 |M11|Dietz, A., Wallace, S. E. & Weissling, K. (2020). Revisiting the role of AAC in aphasia rehabilitation. *Am. J. Speech-Lang. Pathol.*|v0.2.0 已列|AAC 在失语中的作用|人群背景|
+|M12|Lobo, M. A., Moeyaert, M., Baraldi Cunha, A. & Babik, I. (2017). Single-case design, analysis, and quality assessment for intervention research. *J. Neurol. Phys. Ther.* 41(3), 187–197. doi:10.1097/NPT.0000000000000187|W|单被试设计：每阶段 ≥ 5 个数据点、反转设计 ≥ 4 阶段、≥ 3 次复制、阶段顺序 / 起点随机化；按 SCRIBE 2016 报告|**n = 1 自测的设计框架**：S3 改为 A-B-A-B × 3 会话|
+|M13|Desjardins, A., Tomico, O., Lucero, A., Cecchinato, M. E. & Neustaedter, C. (2021). Introduction to the special issue on first-person methods in HCI. *ACM TOCHI* 28(6), 37. doi:10.1145/3492342；另见 Neustaedter & Sengers (2012)，Autobiographical design in HCI research: designing and learning through use-it-yourself, DIS '12, doi:10.1145/2317956.2318034（作者待核）|W / A|第一人称方法在 HCI 中的定位；严谨性来自记录、三角互证与透明写作|**为研究者自测提供 HCI 方法学定位**，同时要求写明立场与局限|
 
 ## 3. 备选参考
 
@@ -89,6 +91,8 @@
 |18|US12455623 / Control Bionics claims|US 11,853,478（C10）|EMG + 扫描 + AAC 控制器架构已获专利；进一步确认新颖性只能落在评估方式与开放实现|
 |19|AAC unintended message accidental selection autonomy confirmation|Kherella 2026（B9）等|未找到量化“确认步骤代价 vs 非意图发声”的 EMG-AAC 实验；H5 保留|
 |20|trace replay differential testing reference implementation assistive device|仅通用软件专利|未见辅助技术领域用跨实现回放定位首差的研究；方法上属工程实践，论文中作为方法而非贡献核心|
+|21|autobiographical design HCI first-person research|Neustaedter & Sengers 2012；Desjardins et al. 2021（M13）|自测有 HCI 方法学定位|
+|22|single-case experimental design n-of-1 assistive technology|Lobo et al. 2017（M12）|S3 改为 A-B-A-B × 3 会话；按 SCRIBE 报告|
 
 ## 5. 关于“确保没有人做过”
 

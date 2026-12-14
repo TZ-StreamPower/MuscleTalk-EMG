@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v5，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v6，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -98,7 +98,7 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 |S0 合成一致性|无|MT-001 扩展为轨迹集 MT-001…MT-008（见 5.1），分别送入 Python 门控、Web 引擎、CoreS3（串口注入）|H6 一致率；H4 合成部分|
 |S1 台架链路|无（不戴电极）|Shield 发合成包络或静置；测丢包、间隔、心跳、断连检测、重连恢复；V2 测串口往返|G2 决策；链路指标|
 |S2 Pilot|自测|电极位置探索（单独记录）；每状态约 10 次（静息、低用力尝试张手/握拳）；测反应时 → 定 T_scan；选 k、T_on、T_rest；决策门 G1（两动作可分？否则单激活扫描。**不采用同一动作的幅度分级**，该方式已有专利 C9，且增加用力负担）|冻结参数表|
-|S3 正式|自测，3 次会话|每次会话：校准（静息 5 × 3 s、激活 5 × 3 s）→ DIRECT 块与 CONFIRM 块（ABBA 跨会话平衡）|H1–H5 数据|
+|S3 正式|自测，3 次会话|每次会话：校准（静息 5 × 3 s、激活 5 × 3 s）→ 四个交替阶段 A-B-A-B（DIRECT / CONFIRM，起始条件每次会话随机）|H1–H5 数据|
 |S4 故障注入（嵌入在 S3）|自测|每块一次随机时刻断开 Shield 电源；一次“持续保持 5 s”；一次“快速双激活”|H4 自测部分|
 
 ### 5.1 合成轨迹集（S0）
@@ -114,20 +114,21 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 |MT-007|seq 回绕与发送端重启|不误判为重复，不漏判|
 |MT-008|BLE 发送 LEFT / RIGHT、SELECT 字样、无 c 字段|全部拒绝且原因可区分|
 
-### 5.2 正式会话（S3）流程，约 45 分钟
+### 5.2 正式会话（S3）流程，约 50 分钟
 
-1. 记录：日期、会话号、路径（V2/V3）、固件与软件 SHA、电极位置照片编号（本地）、姿势、静音状态、T_scan 与阈值参数。
+设计形式：**单被试交替处理设计（A-B-A-B reversal），三次会话复制**。依据 Lobo et al. 2017 对单被试设计的建议（M12）：至少四个阶段、每阶段至少 5 个数据点、至少三次复制、阶段顺序随机化，并按 SCRIBE 2016 清单报告。A / B 分别为 DIRECT / CONFIRM，每次会话用抛硬币决定从 A 还是 B 开始（记录结果）。
+
+1. 记录：日期、会话号、起始条件、路径（V2/V3）、固件与软件 SHA、电极位置照片编号（本地）、姿势、静音状态、T_scan 与阈值参数。
 2. 皮肤准备、贴电极、Shield 电池供电（佩戴时不接 USB）。
 3. 校准：静息 5 × 3 s、低用力激活 5 × 3 s，交替，提示音引导。计算 θ（不使用后续测试数据）。
-4. 块 A（DIRECT 或 CONFIRM，按会话平衡）：
-   - 20 次提示式 Yes / No（10 / 10，随机，同一答案不连续超过 3 次）；提示由电脑屏幕显示，CoreS3 不显示答案。
-   - CONFIRM 块另加 4 次“改主意”：提示“选 Yes，然后取消，再选 No”。
-   - 3 分钟“无意图块”：扫描运行，研究者手臂放松，朗读一段文字或看视频（不做提示），测自发误触。
-   - 2 分钟“干扰块”：电脑在随机时刻（约每 20 s 一次，共 6 次）提示一个**非沟通动作**：调整坐姿、用佩戴侧手臂拿起水杯、咳嗽、另一只手打字 5 s、转头说话、轻敲桌面。每次动作都不应产生回答。这是让 H5 可检验的关键：若只靠自发误触，两种策略的非意图发声很可能都为 0，比较没有信息量（参照 M6 在日常活动中测误触的做法）。
+4. 四个阶段，每阶段约 8 分钟：
+   - 10 次提示式 Yes / No（5 / 5，随机，同一答案不连续超过 3 次）；提示由电脑屏幕显示，CoreS3 不显示答案。
+   - CONFIRM 阶段另加 2 次“改主意”：提示“选 Yes，然后取消，再选 No”（或相反）。
+   - 90 秒“无意图”：扫描运行，手臂放松，朗读或看视频，测自发误触。
+   - 3 次“干扰动作”：电脑在随机时刻提示一个非沟通动作（调整坐姿、用佩戴侧手臂拿水杯、咳嗽、另一只手打字 5 s、转头说话、轻敲桌面，轮换）。任何动作都不应产生回答。这让 H5 可检验：只靠自发误触时两种策略的非意图发声可能都为 0（参照 M6）。
    - 1 次随机断连（断开 Shield 电源 5 s 后恢复）。
-5. 休息 ≥ 5 分钟，记录主观疲劳（0–10）。
-6. 块 B（另一策略），同上。
-7. 每块结束：Raw NASA-TLX（自评，仅描述）。
+   - 阶段间休息 2 分钟，记录疲劳（0–10）。
+5. 会话结束：每种条件一份 Raw NASA-TLX（自评，仅描述）。
 
 单个提示试次的超时：3 个完整扫描周期；超时计为失败。
 
@@ -160,14 +161,14 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 
 ### 6.3 预期样本量
 
-3 会话 × 2 策略 × 20 提示 = 120 次提示（每策略 60）；CONFIRM 改主意 12 次；无意图共 18 分钟；故障注入 6 次断连、6 次持续保持、6 次快速双激活。数字可在 pilot 后调整，调整须记录。
+3 会话 × 4 阶段 × 10 提示 = 120 次提示（每策略 60，每阶段 10 个数据点 ≥ 5）；CONFIRM 改主意 12 次；无意图共 18 分钟（每策略 9 分钟）；干扰动作 36 次（每策略 18）；断连 12 次（每策略 6）。另在 S0 合成轨迹中覆盖持续保持与快速双激活。数字可在 pilot 后调整，调整须记录。
 
 ## 7. 分析计划
 
 1. 逐会话报告，不合并成总体推断；比例给出 Wilson 95% 区间并说明它只描述本人试次内的精度。
 2. H2：固定阈值（pilot 冻结值）与会话校准阈值在**同一批**正式试次上比较，按试次划分，不从测试段重选阈值。
-3. H5：同一会话内 DIRECT vs CONFIRM 的差值（非意图发声数、每个正确回答的时间、click load），报告三次会话的各自差值与方向是否一致。
-4. H4：任何一次违规都判定 H4 不成立，并按 6.1 日志定位首个出错层（分类 → 传输 → 仲裁 → 焦点 → 确认 → 播放）。0 次违规时不能说“发生率为 0”，按“三法则”报告 95% 上界 ≈ 3/N（例如 CONFIRM 下 N = 72 次回答机会 + 18 次干扰动作 + 3 次断连时，上界约 3.3%）。
+3. H5：按单被试设计的目视分析报告每阶段的水平、趋势与阶段间重叠（非意图发声、每个正确回答的时间、click load），三次会话为三次复制；方向在三次会话中一致才写“观察到一致差异”。可补充非重叠比例（如 Tau-U）作描述，不做总体推断。
+4. H4：任何一次违规都判定 H4 不成立，并按 6.1 日志定位首个出错层（分类 → 传输 → 仲裁 → 焦点 → 确认 → 播放）。0 次违规时不能说“发生率为 0”，按“三法则”报告 95% 上界 ≈ 3/N（例如 CONFIRM 下 N = 60 次提示 + 12 次改主意 + 18 次干扰动作 + 6 次断连 = 96 个机会时，上界约 3/96 ≈ 3.1%）。
 5. H6：一致率必须为 100%；否则报告首个差异的轨迹、步骤、层和修复提交。
 6. 失败与跳过（会话中止、电极脱落、静音未关）如实列出，不删除。
 
@@ -187,7 +188,8 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 ## 9. 效度威胁与局限
 
 - **自测（n = 1）**：健康研究者的低用力动作不能复现偏瘫、痉挛、疲劳、异常募集或失语的理解负担；研究者知道提示与假设，存在期望偏差。缓解：提示随机、提示由电脑给出、预先冻结参数、记录所有失败。
-- **顺序与学习效应**：B1 显示顺序效应可大于配置效应。缓解：跨会话 ABBA 平衡策略顺序。
+- **顺序与学习效应**：B1 显示顺序效应可大于配置效应。缓解：会话内 A-B-A-B 交替、起始条件随机、三次会话复制（M12）。
+- **第一人称研究的立场**：研究者同时是设计者与被试，属于 HCI 中的第一人称 / 自传式设计方法（M13）。其严谨性来自详细记录、三角互证与透明写作，而非可重复性；论文需说明研究者立场与可能的偏差。
 - **无意图块的代表性**：朗读或看视频只是日常活动的有限近似（参照 M6）。
 - **V2 路径**：经电脑转发不是最终的独立形态，论文需明确标注。
 - **L4 / LLM（D004）**：研究任务关闭 L4；L4 只在 Limitations / Future Work 中讨论，包括意图保持风险。
@@ -252,7 +254,7 @@ H4 和 H6 的合成部分不依赖人体数据，即使自测未完成也能给�
 
 **4.2 RQ1: from muscle activity to switch events (≈170 words).** One MyoWare 2.0 channel (envelope output) is recorded over the forearm. After a pilot that fixes the electrode site, threshold multiplier, minimum activation time and verified-rest duration, three sessions each start with a short calibration (5 × 3 s rest and activation). H1 asks whether activation and rest envelopes separate; H2 compares a fixed threshold with the session-calibrated threshold on the same held-out trials, reporting balanced accuracy per session. Because accuracy alone does not reflect switch use [C2, M1], we also report event-level measures: false activations per minute during a three-minute no-intent block (reading or watching a video with the arm at rest) [M6], missed activations within the prompt timeout, and response time from prompt to accepted event. Two-gesture mapping is retained only if the pilot shows reliable separation (decision gate G1); otherwise one activation drives automatic scanning.
 
-**4.3 RQ2: communication integrity on the embedded terminal (≈170 words).** The CoreS3 runs a fixed bilingual Yes / No / Pause page with single-switch automatic scanning; the scan period is derived from pilot response times [M2]. Each session contains two counterbalanced blocks: DIRECT (selection speaks immediately) and CONFIRM (selection opens Speak / Cancel with focus defaulting to Cancel). Each block has 20 randomised prompts, and CONFIRM adds four change-of-mind prompts. One link loss is injected per block. H3 tests whether CONFIRM reaches [90%] task success, counting time-outs and errors in the denominator. H4 states that no unconfirmed, post-cancel, stale or duplicate utterance occurs. H5 estimates what confirmation costs: time and activations per correct answer against unintended utterances prevented. Utterance requests and actual playback are logged separately.
+**4.3 RQ2: communication integrity on the embedded terminal (≈170 words).** The CoreS3 runs a fixed bilingual Yes / No / Pause page with single-switch automatic scanning; the scan period is derived from pilot response times [M2]. Each session follows an A-B-A-B single-case design with a randomised starting condition, replicated over three sessions [M12]: DIRECT (selection speaks immediately) and CONFIRM (selection opens Speak / Cancel with focus defaulting to Cancel). Each phase has ten randomised prompts, a 90-second no-intent period, three cued non-communicative movements and one injected link loss; CONFIRM phases add two change-of-mind prompts. H3 tests whether CONFIRM reaches [90%] task success, counting time-outs and errors in the denominator. H4 states that no unconfirmed, post-cancel, stale or duplicate utterance occurs. H5 estimates what confirmation costs: time and activations per correct answer against unintended utterances prevented. Utterance requests and actual playback are logged separately.
 
 **4.4 End-to-end verification (≈60 words).** Before human testing, eight SYNTHETIC traces with injected faults (holds, jitter, duplicate or missing confidence, low-quality rest, link loss) are replayed through the Python reference, the web engine and the CoreS3 firmware. H6 requires identical event-level decisions; any mismatch is reported by the first layer at which the implementations diverge.
 
