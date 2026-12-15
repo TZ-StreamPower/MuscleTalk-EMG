@@ -8,6 +8,6 @@
   "scope": "按合同 v0.3 编码识别状态为线上事件并生成 SYNTHETIC-MT-001…004；不采集、不实现识别算法、不改固件",
   "next": "Codex 复核 docs/rmms/log/EMG-002-2026-12-15.md 与 tests/test_emg002_synthetic_events.py。通过后 AAC-004 用 tests/fixtures/SYNTHETIC-MT-v0.3-emg-events.json 在 AAC 回放并定位首个差异。",
   "accept": "编码器满足合同 1–5 节；四个用例与 AAC 输入列逐步一致；注入包与合规包分开标注；全部标 SYNTHETIC。",
-  "evidence": "docs/rmms/log/EMG-002-2026-12-15.md；python -m pytest -q tests 17/17 通过（云端沙盒，2026-12-15）；对照 AAC 83fd0f8 的 web/tests/SYNTHETIC-MT-v0.3-events.json。未送入 AAC 仲裁器，未在设备上运行。",
+  "evidence": "https://github.com/TZ-StreamPower/MuscleTalk-EMG/commit/5dfa20876d7bd7d680a8396f552f1c81c4ccae3f — docs/rmms/log/EMG-002-2026-12-15.md；python -m pytest -q tests 17/17 通过（云端沙盒，2026-12-15）；对照 AAC 83fd0f8 的 web/tests/SYNTHETIC-MT-v0.3-events.json。未送入 AAC 仲裁器，未在设备上运行。",
   "branch": "claude/emg-002-synthetic-events"
 }
