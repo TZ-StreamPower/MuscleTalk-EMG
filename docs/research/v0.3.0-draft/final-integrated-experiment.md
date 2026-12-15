@@ -1,6 +1,6 @@
 # Final integrated experiment · MuscleTalk EMG × AAC (EXP04 / MT-E2E)
 
-**状态：草案 v10，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
+**状态：草案 v11，2026-12-14，待负责人批准。** 本文是提案，不是结果，也不替代 v0.2.0 协议；批准后在 `iterations/decision_log.csv` 记为 D006，并把 v0.2.0 中被取代的部分标注出来。文献依据见 [literature-review.md](../literature-review.md)，迭代过程见 [EXP-FINAL 记录](../../rmms/log/EXP-FINAL-2026-12-14.md)。
 
 约束（不变）：单通道 MyoWare 2.0 ENV；阈值法优先，SVM 视 pilot 证据；无 FES / BCI / 深度学习识别 / 多通道；只做研究者本人自测（n = 1，D005）；L4 / LLM 在研究任务中关闭（D004）；原始记录只留本地（DATA_GOVERNANCE）。
 
@@ -49,7 +49,7 @@ v1 曾把“静息后再触发 + 显式确认 + 断连安全”当作技术新�
 |项|提案|理由|
 |---|---|---|
 |激活编码|**边沿式**：TRUE 持续 ≥ T_on 后发一次 `SWITCH`；保持期间不再发|与 C4 最短激活时间一致；减少重复包；AAC 仍保留 NEEDS_REST_REARM 兜底|
-|静息编码|IDLE 持续 ≥ T_rest 且样本无缺口、未饱和才发一次 `REST`（“已证实静息”）|缺包 ≠ 静息；对应 C3 的“先低于静息阈值再触发”|
+|静息编码|IDLE 持续 ≥ T_rest 且样本无缺口、未饱和、全部为有限值才发一次 `REST`（“已证实静息”）；窗口含 NaN / Inf、缺口或饱和时 L2 输出 REJECT，并重置 T_rest 计时|缺包 ≠ 静息；对应 C3 的“先低于静息阈值再触发”。Codex 复核 EMG-001 时实测：当前骨架 `ThresholdClassifier(1).classify(float("nan"))` 返回 IDLE（NaN 比较为假），Claude 复现一致；EMG-002 须先修|
 |REJECT / 断连|不发事件；本地日志记录原因|拒绝不能解锁|
 |置信度|`SWITCH`: c = clip(0.5 + 0.5·(x − θ)/(μ_act − θ), 0, 1)；`REST`: c = clip(0.5 + 0.5·(θ − x)/(θ − μ_rest), 0, 1)。x 为窗口中位包络，θ 为阈值，μ 为校准中位数。pilot 后冻结|有界、可解释、非常数；阈值处为 0.5|
 |AAC 侧 REST 门槛|REST 也须 c ≥ minConfidence 才能重新允许（修 F2，需 AAC 工作 PR）|两层都防低质量静息|
