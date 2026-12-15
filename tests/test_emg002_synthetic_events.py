@@ -122,3 +122,13 @@ def test_conforming_packets_come_from_encoder_only():
 
 def test_fixture_is_up_to_date():
     assert json.loads(FIXTURE.read_text(encoding="utf-8")) == json.loads(json.dumps(build()))
+
+
+def test_non_finite_window_is_reject_and_resets_rest_timer():
+    from software.classification.threshold import ThresholdClassifier
+    clf = ThresholdClassifier(threshold=10)
+    for v in (float("nan"), float("inf"), float("-inf")):
+        assert clf.classify(v) is State.REJECT
+    e = enc()
+    f = frames(State.IDLE, 0, 250, 2.8) + [Frame(300, State.IDLE, float("nan"))] + frames(State.IDLE, 350, 700, 2.8)
+    assert [(x.t, x.signal) for x in e.encode(f)] == [(650, "REST")]

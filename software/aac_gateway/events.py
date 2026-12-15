@@ -6,7 +6,8 @@ classify signals, and it is exercised with SYNTHETIC inputs only.
 
 Rules implemented here (section numbers refer to the contract):
   1  Only signals go on the wire (SWITCH / REST), never commands (SELECT / IDLE).
-     REJECT, data gaps and disconnection emit nothing.
+     REJECT, data gaps, saturation, non-finite values and disconnection emit
+     nothing and reset the run timer.
   2  SWITCH is edge-triggered: once, after TRUE has held for >= t_on_ms.
   3  REST is sent once, only after IDLE has held for >= t_rest_ms with no gap.
   4  Confidence follows the bounded distance-to-threshold formula.
@@ -17,6 +18,7 @@ T_on, T_rest and the threshold are placeholders until the pilot freezes them.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -101,7 +103,7 @@ class EventEncoder:
 
     def feed(self, frame: Frame) -> Event | None:
         """Consume one frame; return at most one event."""
-        invalid = frame.gap or frame.saturated or frame.x is None
+        invalid = frame.gap or frame.saturated or frame.x is None or not math.isfinite(frame.x)
         if frame.state not in (State.TRUE, State.IDLE) or invalid:
             # REJECT, FALSE (unmapped), gaps and saturation emit nothing and
             # break any run, so a gap can never complete a REST.

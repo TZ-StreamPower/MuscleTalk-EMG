@@ -3,6 +3,7 @@
 IDLE (no activation) and REJECT (invalid/low-confidence/disconnected) are distinct states.
 """
 from __future__ import annotations
+import math
 from enum import Enum
 
 
@@ -18,6 +19,7 @@ class ThresholdClassifier:
         self.threshold = threshold  # None = uncalibrated -> REJECT (no fabricated default)
 
     def classify(self, feature: float | None) -> State:
-        if self.threshold is None or feature is None:
+        # Non-finite windows (NaN / inf) are invalid, not rest: REJECT (EMG-001 review).
+        if self.threshold is None or feature is None or not math.isfinite(feature):
             return State.REJECT
         return State.TRUE if feature >= self.threshold else State.IDLE
