@@ -1,0 +1,67 @@
+{
+ "label": "SYNTHETIC — scripted event trace for S0 conformance; not device or participant data",
+ "protocol_rev": "0.3-draft",
+ "profile": "binary-autoscan",
+ "research_page": [
+  "Yes",
+  "No",
+  "Pause"
+ ],
+ "fields": [
+  "t_ms",
+  "kind",
+  "seq",
+  "signal",
+  "c",
+  "note"
+ ],
+ "case_id": "SYNTHETIC-MT-007",
+ "title": "Sequence wrap and sender restart",
+ "events": [
+  [
+   0,
+   "PKT",
+   65534,
+   "REST",
+   0.95,
+   ""
+  ],
+  [
+   600,
+   "PKT",
+   65535,
+   "SWITCH",
+   0.9,
+   ""
+  ],
+  [
+   900,
+   "PKT",
+   0,
+   "REST",
+   0.95,
+   "wrap"
+  ],
+  [
+   1500,
+   "PKT",
+   1,
+   "SWITCH",
+   0.9,
+   ""
+  ],
+  [
+   1600,
+   "PKT",
+   1,
+   "SWITCH",
+   0.9,
+   "retransmission same seq"
+  ]
+ ],
+ "expect": {
+  "seq0": "ACCEPT",
+  "seq1_first": "ACCEPT",
+  "seq1_second": "DUPLICATE_SEQ"
+ }
+}

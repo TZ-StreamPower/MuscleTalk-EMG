@@ -12,7 +12,7 @@ Recorded in `iterations/decision_log.csv` (D003–D005). They clarify, and do no
   - **RQ1:** How reliably can single-channel surface electromyography (sEMG) translate limited voluntary muscle activation into binary interaction commands for accessible human–computer interaction? *(this repository)*
   - **RQ2:** How can a low-cost, portable ESP32-based AAC system be designed and iteratively developed to support basic communication tasks through minimal-input interaction? *(MuscleTalk-AAC)*
 - **D004 — LLM extension.** The paper's contribution is a complete and efficient basic AAC system driven by minimal input. The L4/LLM features in MuscleTalk-AAC are an exploratory extension, reported under limitations and future work, not as a research result. The exclusion of deep learning for signal recognition is unchanged.
-- **D005 — Human testing.** Only researcher self-testing (n = 1). No stroke survivors or other participants take part in any experiment. All recordings come from the researcher and remain Restricted data under `docs/DATA_GOVERNANCE.md`. The self-testing limitation below still applies.
+- **D005 — Human testing.** Only researcher self-testing (n = 1). No stroke survivors or other participants take part in any experiment. All recordings come from the researcher and remain Restricted data under `docs/DATA_GOVERNANCE.md`, except that D007 (2026-12-14) publishes the owner's own self-test recordings under `data/raw/self-test/`. The self-testing limitation below still applies.
 
 ## Context and research question
 

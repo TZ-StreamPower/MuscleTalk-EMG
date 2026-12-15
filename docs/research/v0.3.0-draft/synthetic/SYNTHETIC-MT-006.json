@@ -1,0 +1,62 @@
+{
+ "label": "SYNTHETIC — scripted event trace for S0 conformance; not device or participant data",
+ "protocol_rev": "0.3-draft",
+ "profile": "binary-autoscan",
+ "research_page": [
+  "Yes",
+  "No",
+  "Pause"
+ ],
+ "fields": [
+  "t_ms",
+  "kind",
+  "seq",
+  "signal",
+  "c",
+  "note"
+ ],
+ "case_id": "SYNTHETIC-MT-006",
+ "title": "Low-confidence REST then activation",
+ "events": [
+  [
+   0,
+   "PKT",
+   1,
+   "REST",
+   0.95,
+   ""
+  ],
+  [
+   600,
+   "PKT",
+   2,
+   "SWITCH",
+   0.9,
+   "select"
+  ],
+  [
+   900,
+   "PKT",
+   3,
+   "REST",
+   0.2,
+   "low-quality rest"
+  ],
+  [
+   1400,
+   "PKT",
+   4,
+   "SWITCH",
+   0.9,
+   ""
+  ]
+ ],
+ "expect": {
+  "seq3_reason": "LOW_CONFIDENCE",
+  "seq4_reason": "NEEDS_REST_REARM",
+  "baseline_10e104c_observed": {
+   "seq3": "ACCEPT",
+   "seq4": "ACCEPT"
+  }
+ }
+}

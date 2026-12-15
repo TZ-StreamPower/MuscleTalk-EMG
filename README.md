@@ -43,7 +43,7 @@ The proposed protocol is about 10 pilot trials per state, followed—if justifie
 | `software/` | `acquisition/` (+ `reference/` legacy BLE scripts), `processing/`, `classification/`, `aac_gateway/` (skeleton), `aac_bridge/` (reserved) |
 | `notebooks/` | Exploratory analysis |
 | `experiments/` | Protocols; `pilot/` holds local-only records |
-| `data/` | `raw/`, `processed/`, `metadata/` — **never tracked** |
+| `data/` | `raw/`, `processed/`, `metadata/` — not tracked, except `raw/self-test/` (owner's own self-test recordings, D007) |
 | `prototype/` | Integrated prototype builds |
 | `iterations/` | Iteration and decision logs |
 | `results/` | Figures and tables derived from real data only |

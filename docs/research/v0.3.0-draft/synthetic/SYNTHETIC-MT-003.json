@@ -1,0 +1,435 @@
+{
+ "label": "SYNTHETIC — scripted event trace for S0 conformance; not device or participant data",
+ "protocol_rev": "0.3-draft",
+ "profile": "binary-autoscan",
+ "research_page": [
+  "Yes",
+  "No",
+  "Pause"
+ ],
+ "fields": [
+  "t_ms",
+  "kind",
+  "seq",
+  "signal",
+  "c",
+  "note"
+ ],
+ "case_id": "SYNTHETIC-MT-003",
+ "title": "Envelope jitter around threshold (L3 must not emit; arbiter sees nothing)",
+ "events": [
+  [
+   0,
+   "PKT",
+   1,
+   "REST",
+   0.95,
+   ""
+  ],
+  [
+   100,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   200,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   300,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   400,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   500,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   600,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   700,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   800,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   900,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1000,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1100,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1200,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1300,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1400,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1500,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1600,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1700,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1800,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   1900,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2000,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2100,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2200,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2300,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2400,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2500,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2600,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2700,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2800,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   2900,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3000,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3100,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3200,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3300,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3400,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3500,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3600,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3700,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3800,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   3900,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4000,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4100,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4200,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4300,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4400,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4500,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4600,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4700,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4800,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   4900,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ],
+  [
+   5000,
+   "ENVELOPE",
+   null,
+   null,
+   null,
+   "x = theta*(1 + 0.05*sin) — below T_on duration"
+  ]
+ ],
+ "expect": {
+  "switch_events_emitted": 0,
+  "selections": 0,
+  "speech_requests": 0
+ }
+}
