@@ -1,0 +1,287 @@
+{
+ "label": "SYNTHETIC — EMG-side packet streams for contract v0.3; not device or participant data",
+ "protocol_rev": "0.3.0",
+ "contract": "MuscleTalk-AAC docs/rmms/11-contract-v0.3.md",
+ "encoder": {
+  "theta": 10.0,
+  "mu_rest": 2.0,
+  "mu_act": 30.0,
+  "t_on_ms": 100,
+  "t_rest_ms": 100,
+  "frame_step_ms": 50,
+  "note": "synthetic values chosen to reproduce the AAC trace timing; not pilot results"
+ },
+ "relative_base_ms": 7200,
+ "cases": {
+  "SYNTHETIC-MT-001": [
+   {
+    "t": 0,
+    "seq": 1,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 2000,
+    "seq": 2,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 2100,
+    "seq": 3,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "injected:level_mode_repeat"
+   },
+   {
+    "t": 2150,
+    "seq": 3,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "injected:duplicate_seq"
+   },
+   {
+    "t": 2200,
+    "seq": 4,
+    "signal": "SWITCH",
+    "c": 0.55,
+    "origin": "injected:weak_reactivation_without_rest"
+   },
+   {
+    "t": 2250,
+    "seq": 5,
+    "signal": "SWITCH",
+    "c": null,
+    "origin": "injected:missing_confidence"
+   },
+   {
+    "t": 2400,
+    "seq": 6,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 2450,
+    "seq": 7,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "injected:shorter_than_t_on"
+   },
+   {
+    "t": 2600,
+    "seq": 8,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 2800,
+    "seq": 9,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 3400,
+    "seq": 10,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 3600,
+    "seq": 11,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 7400,
+    "seq": 12,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 7500,
+    "seq": 13,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "injected:level_mode_repeat"
+   },
+   {
+    "t": 7900,
+    "seq": null,
+    "signal": "LINK_DOWN",
+    "c": null,
+    "origin": "link"
+   },
+   {
+    "t": 8100,
+    "seq": 14,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "injected:sent_while_disconnected"
+   },
+   {
+    "t": 8900,
+    "seq": null,
+    "signal": "LINK_UP",
+    "c": null,
+    "origin": "link"
+   },
+   {
+    "t": 9000,
+    "seq": 1,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 9200,
+    "seq": 2,
+    "signal": "REST",
+    "c": 0.2,
+    "origin": "injected:rest_below_formula_minimum"
+   },
+   {
+    "t": 9500,
+    "seq": 3,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 9700,
+    "seq": 4,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 10300,
+    "seq": 5,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   }
+  ],
+  "SYNTHETIC-MT-002": [
+   {
+    "t": 0,
+    "seq": 1,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 2000,
+    "seq": 2,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 2500,
+    "seq": null,
+    "signal": "LINK_DOWN",
+    "c": null,
+    "origin": "link"
+   },
+   {
+    "t": 3500,
+    "seq": null,
+    "signal": "LINK_UP",
+    "c": null,
+    "origin": "link"
+   },
+   {
+    "t": 3600,
+    "seq": 1,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 4200,
+    "seq": 2,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   }
+  ],
+  "SYNTHETIC-MT-003": [
+   {
+    "t": 0,
+    "seq": 10,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 100,
+    "seq": 10,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "injected:duplicate_seq"
+   },
+   {
+    "t": 200,
+    "seq": 9,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "injected:stale_seq"
+   },
+   {
+    "t": 300,
+    "seq": 65535,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 900,
+    "seq": 0,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "encoder"
+   },
+   {
+    "t": 1000,
+    "seq": null,
+    "signal": "SWITCH",
+    "c": 0.9,
+    "origin": "injected:missing_seq",
+    "raw": "SWITCH,0.90"
+   }
+  ],
+  "SYNTHETIC-MT-004": [
+   {
+    "t": 0,
+    "seq": 1,
+    "signal": "REST",
+    "c": 0.95,
+    "origin": "encoder"
+   },
+   {
+    "t": 600,
+    "seq": 2,
+    "signal": "SELECT",
+    "c": 0.9,
+    "origin": "injected:command_name_on_wire",
+    "raw": "2,SELECT,0.90"
+   },
+   {
+    "t": 700,
+    "seq": 3,
+    "signal": "IDLE",
+    "c": 0.95,
+    "origin": "injected:command_name_on_wire",
+    "raw": "3,IDLE,0.95"
+   }
+  ]
+ }
+}

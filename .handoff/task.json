@@ -1,12 +1,13 @@
 {
   "repo": "MuscleTalk-EMG",
   "baseline": "b4f4a1ec7a4ac2e8cc14adb6917498d5b5504990",
-  "id": "EMG-001",
+  "id": "EMG-002",
   "owner": "Claude / review by Codex",
   "status": "review",
-  "blocker": "none（P1/P3/P4 需两仓负责人冻结合同后才能进入实现）",
-  "scope": "EXP03 合成事件契约审查，不启用真实采集、算法或固件",
-  "next": "Codex 复核 docs/rmms/log/EMG-001-2026-12-14.md。负责人决定 REST 置信度门槛（P1）、电平/边沿式激活（P3）与 seq 规则（P4）；开放开发阶段后再改 gateway 输出信号。",
-  "accept": "用带 SYNTHETIC 标记的表描述重连、重复包、长按、有效静息与拒绝。注明不应期和置信度由哪一层处理，不把计划写成结果。",
-  "evidence": "https://github.com/TZ-StreamPower/MuscleTalk-EMG/commit/e14760255070febf92c0241777751d8ef3a397dc — docs/rmms/log/EMG-001-2026-12-14.md；静态映射与 SYNTHETIC-MT-001 对齐表，第一个预期差异在 E5/E6（低质量 REST）。仅运行骨架合成测试 2/2。未采集、未实现算法、未改固件，待人工复核。"
+  "blocker": "none（G4：EMG PR #3 的 MT-002…004 与本组同名不同义，需改名；G1：T_on/T_rest 待 pilot 冻结）",
+  "scope": "按合同 v0.3 编码识别状态为线上事件并生成 SYNTHETIC-MT-001…004；不采集、不实现识别算法、不改固件",
+  "next": "Codex 复核 docs/rmms/log/EMG-002-2026-12-15.md 与 tests/test_emg002_synthetic_events.py。通过后 AAC-004 用 tests/fixtures/SYNTHETIC-MT-v0.3-emg-events.json 在 AAC 回放并定位首个差异。",
+  "accept": "编码器满足合同 1–5 节；四个用例与 AAC 输入列逐步一致；注入包与合规包分开标注；全部标 SYNTHETIC。",
+  "evidence": "https://github.com/TZ-StreamPower/MuscleTalk-EMG/commit/5dfa20876d7bd7d680a8396f552f1c81c4ccae3f — docs/rmms/log/EMG-002-2026-12-15.md；python -m pytest -q tests 18/18 通过（云端沙盒，2026-12-15）；对照 AAC 83fd0f8 的 web/tests/SYNTHETIC-MT-v0.3-events.json。未送入 AAC 仲裁器，未在设备上运行。",
+  "branch": "claude/emg-002-synthetic-events"
 }
