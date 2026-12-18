@@ -7,5 +7,6 @@ matplotlib>=3.11
 scikit-learn>=1.9   # SVM only if justified by pilot results (see RESEARCH_SCOPE.md)
 jupyter_core>=5.9
 # Not yet installed; add when needed:
-# pyserial   # serial acquisition from ESP32 (firmware phase)
+# pyserial   # EMG-003 serial bridge to CoreS3 (owner-approved 2026-12-15)
+# bleak      # BLE from the Wireless Shield (EMG-003 live/calibrate/record; used by reference scripts)
 # pytest     # tests

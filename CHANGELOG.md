@@ -5,6 +5,7 @@
 ### Added
 - Initialised from the research repository with history; README/AGENTS updated for EMG development and AAC integration.
 - Skeleton acquisition, processing, classification and AAC gateway modules, synthetic tests, and legacy acquisition scripts under `software/acquisition/reference/`.
+- EMG-003 (2026-12-18): `software/aac_bridge/` PC → CoreS3 USB-serial bridge with `replay`, `live`, `calibrate` and `record` modes and `--dry-run`; tests use SYNTHETIC data and a loopback port only. Not yet run on the device.
 
 ## [v0.2.0] — Current pre-pilot research reference (2 December 2026)
 ### Changed
