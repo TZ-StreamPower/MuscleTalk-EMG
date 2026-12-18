@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "tests" / "fixtures" / "SYNTHETIC-MT-v0.3-emg-events.json"
 LOG_DIR = ROOT / "data" / "raw" / "bridge"
 BLE_UUID = "f3a56edf-8f1e-4533-93bf-5601b2e91308"  # Wireless Shield notify characteristic (experiment_02)
+BLE_NAME = "MyoWareSensor1"  # advertised name seen in the 2026-12-04 pre-pilot (handoff v1.0.0 §5.1)
 LINK_MARKERS = ("LINK_DOWN", "LINK_UP")
 
 
@@ -236,7 +237,19 @@ def parse_value(data: bytes) -> float | None:
         return None
 
 
-async def ble_stream(address: str, on_value: Callable[[float, float | None], None],
+async def resolve_ble(address: str | None, name: str, timeout: float = 15.0):
+    """Return a connectable target: the given address, or the device found by name."""
+    if address:
+        return address
+    from bleak import BleakScanner  # lazy
+
+    dev = await BleakScanner.find_device_by_name(name, timeout=timeout)
+    if dev is None:
+        raise SystemExit(f"no BLE device named {name!r}; is the Wireless Shield on (VBAT + ON)?")
+    return dev
+
+
+async def ble_stream(address, on_value: Callable[[float, float | None], None],
                      stop: asyncio.Event, log: BridgeLog, uuid: str = BLE_UUID) -> None:
     """Notify loop with reconnect. Gaps while disconnected become REJECT frames."""
     from bleak import BleakClient  # lazy
@@ -345,9 +358,13 @@ def make_port(args):
 
 def ble_source(args, log):
     address = args.address or os.environ.get("MT_EMG_ADDRESS")
-    if not address:
-        raise SystemExit("set --address or MT_EMG_ADDRESS (do not commit it)")
-    return lambda on_value, stop: ble_stream(address, on_value, stop, log)
+
+    async def run(on_value, stop):
+        target = await resolve_ble(address, args.ble_name)
+        log.write("info", msg="BLE target " + ("from address" if address else f"found by name {args.ble_name}"))
+        await ble_stream(target, on_value, stop, log)
+
+    return run
 
 
 def cmd_replay(args) -> int:
@@ -475,6 +492,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     def ble(sp):
         sp.add_argument("--address", help="Wireless Shield BLE address (or MT_EMG_ADDRESS); never committed")
+        sp.add_argument("--ble-name", default=BLE_NAME, help="find the Shield by advertised name when no address is set")
 
     r = sub.add_parser("replay"); common(r)
     r.add_argument("--case", default="SYNTHETIC-MT-001")

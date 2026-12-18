@@ -159,3 +159,10 @@ def test_cli_calibrate_and_record_dry_run(tmp_logs, capsys):
     assert sb.main(["record", "--dry-run", "--labels", "REST,CLENCH", "--reps", "2", "--speed", "8"]) == 0
     sep = json.loads(next(tmp_logs.glob("*-separability.json")).read_text())
     assert sep["source"] == "SYNTHETIC" and sep["n"] == {"CLENCH": 2, "REST": 2}
+
+
+def test_resolve_ble_prefers_explicit_address_without_scanning():
+    import asyncio
+
+    assert asyncio.run(sb.resolve_ble("AA:BB", sb.BLE_NAME)) == "AA:BB"
+    assert sb.build_parser().parse_args(["live", "--dry-run"]).ble_name == "MyoWareSensor1"

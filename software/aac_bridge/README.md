@@ -21,8 +21,10 @@ Wireless Shield ──BLE──▶ PC: 窗口中位包络 → 阈值 → T_on / 
 ## 在负责人电脑上（Windows，PowerShell，仓库根目录）
 
 ```powershell
-pip install pyserial bleak          # pyserial 已批准；bleak 旧采集脚本已在用
-$env:MT_EMG_ADDRESS = "<Shield 的 BLE 地址>"   # 只放环境变量，不写进文件
+# 预实验环境 E:\PhysioKit\phys 已有 bleak 3.1.0 和 pyserial，可直接用它的 python.exe
+pip install pyserial bleak          # 只在新环境里需要
+# 默认按设备名 MyoWareSensor1 扫描连接；地址有变化或有多台同名设备时再设：
+# $env:MT_EMG_ADDRESS = "<Shield 的 BLE 地址>"   # 只放环境变量，不写进文件
 python -m software.aac_bridge.serial_bridge calibrate
 python -m software.aac_bridge.serial_bridge live --port COM5 --cal data/raw/bridge/calibration-<时间>.json
 python -m software.aac_bridge.serial_bridge replay --port COM5 --case SYNTHETIC-MT-001
